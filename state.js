@@ -446,3 +446,37 @@ if ($("saveEqBtn")) {
     App.loadProject(App.activeProjectId, false);
   }
 })();
+
+
+// Always keep baked file/folder paths from data.js authoritative over stale localStorage records
+(function syncBakedPathsFromProjectData() {
+  const pd = window.PROJECT_DATA;
+  if (!pd) return;
+  const pdDateFolders = pd.dateFolders || {};
+  const pdRecs = pd.records || {};
+  (pd.projects || []).forEach(p => Object.assign(pdDateFolders, p.dateFolders || {}));
+
+  const patchRecords = recMap => {
+    if (!recMap) return;
+    Object.keys(recMap).forEach(qId => {
+      const freshList = pdRecs[qId] || (pd.projects?.[0]?.records?.[qId]) || [];
+      (recMap[qId] || []).forEach(r => {
+        const freshMatch = freshList.find(fr => fr.date === r.date);
+        if (freshMatch && freshMatch.file && freshMatch.file.includes("/")) {
+          r.file = freshMatch.file;
+          r.folder = freshMatch.folder || freshMatch.file.substring(0, freshMatch.file.lastIndexOf("/"));
+        } else if (r.file && !r.file.includes("/") && pdDateFolders[r.date]) {
+          r.folder = pdDateFolders[r.date];
+          r.file = `${r.folder}/${r.file}`;
+        }
+      });
+    });
+  };
+
+  patchRecords(App.records);
+  (App.projects || []).forEach(p => {
+    p.dateFolders = Object.assign({}, pdDateFolders, p.dateFolders || {});
+    patchRecords(p.records);
+  });
+  App.dateFolders = Object.assign({}, pdDateFolders, App.dateFolders || {});
+})();

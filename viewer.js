@@ -1843,8 +1843,13 @@ App.syncAddPhotoBanner = function () {
       return `https://googleusercontent.com{val}=w1200`;
     }
     const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId) || {};
-    const dateFolders = App.dateFolders || activeProj.dateFolders || (window.PROJECT_DATA && window.PROJECT_DATA.dateFolders) || {};
-    const folder = (rec.folder || dateFolders[rec.date] || "").replace(/^\.?\//, "").replace(/\/+$/, "");
+    const allDateFolders = Object.assign(
+      {},
+      (window.PROJECT_DATA && window.PROJECT_DATA.dateFolders) || {},
+      activeProj.dateFolders || {},
+      App.dateFolders || {}
+    );
+    const folder = (rec.folder || allDateFolders[rec.date] || "").replace(/^\.?\//, "").replace(/\/+$/, "");
     const cleanVal = val.replace(/^\.?\//, "");
     return cleanVal.includes("/") || !folder ? cleanVal : `${folder}/${cleanVal}`;
   }

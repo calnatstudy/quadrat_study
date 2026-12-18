@@ -1930,7 +1930,19 @@ App.syncAddPhotoBanner = function () {
 
   App.renderStrictComparisonSlots = function () {
     const qId = App.selId;
-    const recs = (qId && App.records && App.records[qId]) ? App.records[qId] : [];
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId) || {};
+    const pdProj = (window.PROJECT_DATA?.projects || []).find(p => p.id === App.activeProjectId) || window.PROJECT_DATA || {};
+    // Merge all records across App.records, activeProj.records, and PROJECT_DATA.records so all survey dates are always present
+    const byDate = {};
+    [
+      ...(window.PROJECT_DATA?.records?.[qId] || []),
+      ...(pdProj.records?.[qId] || []),
+      ...(activeProj.records?.[qId] || []),
+      ...(App.records?.[qId] || [])
+    ].forEach(r => {
+      if (r && r.date) byDate[r.date] = Object.assign({}, byDate[r.date] || {}, r);
+    });
+    const recs = Object.values(byDate);
     const dateA = $("selA") ? $("selA").value : "";
     const dateB = $("selB") ? $("selB").value : "";
 

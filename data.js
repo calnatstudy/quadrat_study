@@ -137,7 +137,7 @@ window.PROJECT_DATA = {
         "Q6,2": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_2_51598656235.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_2_51598656235.jpg",
             "notes": "West_Marsh_6_2_51598656235"
           },
           {
@@ -152,7 +152,7 @@ window.PROJECT_DATA = {
         "Q6,4": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_4_51597758736.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_4_51597758736.jpg",
             "notes": "West_Marsh_6_4_51597758736",
             "rot": 270
           },
@@ -168,7 +168,7 @@ window.PROJECT_DATA = {
         "Q6,8": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_8_51597758696.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_8_51597758696.jpg",
             "notes": "West_Marsh_6_8_51597758696"
           },
           {
@@ -180,7 +180,7 @@ window.PROJECT_DATA = {
         "Q6,10": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_10_5_51597974733.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_10_5_51597974733.jpg",
             "notes": "West_Marsh_6_10_5_51597974733"
           },
           {
@@ -192,7 +192,7 @@ window.PROJECT_DATA = {
         "Q6,12": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_12_34_51597974638.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_12_34_51597974638.jpg",
             "notes": "West_Marsh_6_12_34_51597974638"
           },
           {
@@ -204,7 +204,7 @@ window.PROJECT_DATA = {
         "Q6,0": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_0_51597761251.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_0_51597761251.jpg",
             "notes": ""
           },
           {
@@ -220,7 +220,7 @@ window.PROJECT_DATA = {
         "Q6,6": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
+            "file": "study_2021/study_2021/West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
             "notes": ""
           },
           {
@@ -232,7 +232,7 @@ window.PROJECT_DATA = {
         "Q13,0": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_13_0_51597758421.jpg",
+            "file": "study_2021/study_2021/West_Marsh_13_0_51597758421.jpg",
             "notes": ""
           },
           {
@@ -247,7 +247,7 @@ window.PROJECT_DATA = {
         "Q13,2": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_13_2_51597758401.jpg",
+            "file": "study_2021/study_2021/West_Marsh_13_2_51597758401.jpg",
             "notes": ""
           },
           {
@@ -262,7 +262,7 @@ window.PROJECT_DATA = {
         "Q13,4": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_13_4_51597956808.jpg",
+            "file": "study_2021/study_2021/West_Marsh_13_4_51597956808.jpg",
             "notes": ""
           },
           {
@@ -277,7 +277,7 @@ window.PROJECT_DATA = {
         "Q13,6": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_13_6_51596921647.jpg",
+            "file": "study_2021/study_2021/West_Marsh_13_6_51596921647.jpg",
             "notes": ""
           },
           {
@@ -292,7 +292,7 @@ window.PROJECT_DATA = {
         "Q13,8": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_13_8_51597974498.jpg",
+            "file": "study_2021/study_2021/West_Marsh_13_8_51597974498.jpg",
             "notes": ""
           },
           {
@@ -307,7 +307,7 @@ window.PROJECT_DATA = {
         "Q13,10": [
           {
             "date": "2021-10-16",
-            "file": "West_Marsh_13_10_51598401354.jpg",
+            "file": "study_2021/study_2021/West_Marsh_13_10_51598401354.jpg",
             "notes": ""
           },
           {
@@ -414,19 +414,19 @@ window.PROJECT_DATA = {
       "plantCatalog": [
         {
           "id": "Botantical Name",
-          "desc": "Common Name — Hight"
+          "desc": "Common Name \u2014 Hight"
         },
         {
           "id": "Baccharis douglasii",
-          "desc": "Salt Marsh baccharis — 3'-6' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11368"
+          "desc": "Salt Marsh baccharis \u2014 3'-6' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11368"
         },
         {
           "id": "Lupinus arboreus",
-          "desc": "Yellow Bush Lupine — 4' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5106"
+          "desc": "Yellow Bush Lupine \u2014 4' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5106"
         },
         {
           "id": "Mimulus aurantiacus",
-          "desc": "Sticky Monkey flower — 4' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5489"
+          "desc": "Sticky Monkey flower \u2014 4' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5489"
         },
         {
           "id": "Symphyotrichum chilense",
@@ -438,59 +438,59 @@ window.PROJECT_DATA = {
         },
         {
           "id": "Anaphalis margaritacea",
-          "desc": "Pearly Everlasting — 3' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=341"
+          "desc": "Pearly Everlasting \u2014 3' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=341"
         },
         {
           "id": "Artemisia douglasiana",
-          "desc": "Mugwort — 3' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=708"
+          "desc": "Mugwort \u2014 3' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=708"
         },
         {
           "id": "Calamagrostis nutkaensis",
-          "desc": "Nootka reedgrass — 4' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=1242"
+          "desc": "Nootka reedgrass \u2014 4' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=1242"
         },
         {
           "id": "Chlorogalum pomeridianum",
-          "desc": "Soap Plant — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2003"
+          "desc": "Soap Plant \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2003"
         },
         {
           "id": "Iris douglasii",
-          "desc": "Douglas iris — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4346"
+          "desc": "Douglas iris \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4346"
         },
         {
           "id": "Satureja douglasii",
-          "desc": "Yerba buena — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11541"
+          "desc": "Yerba buena \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11541"
         },
         {
           "id": "Erigeron glaucus",
-          "desc": "Seaside Daisy — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3140"
+          "desc": "Seaside Daisy \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3140"
         },
         {
           "id": "Fragaria chiloensis",
-          "desc": "Coastal Strawberry — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3606"
+          "desc": "Coastal Strawberry \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3606"
         },
         {
           "id": "Frankenia salina",
-          "desc": "Alkali heath — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3612"
+          "desc": "Alkali heath \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3612"
         },
         {
           "id": "Grindelia stricta var. angustifolia",
-          "desc": "Marsh Gumplant — 3' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3968"
+          "desc": "Marsh Gumplant \u2014 3' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3968"
         },
         {
           "id": "Jaumea carnosa",
-          "desc": "Jaumea — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4424"
+          "desc": "Jaumea \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4424"
         },
         {
           "id": "Limonium californicum",
-          "desc": "Sea lavander — 18 — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4839"
+          "desc": "Sea lavander \u2014 18 \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4839"
         },
         {
           "id": "Distichlis spicata",
-          "desc": "Salt Grass — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2743"
+          "desc": "Salt Grass \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2743"
         },
         {
           "id": "Eschscholzia californica",
-          "desc": "California Poppy — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3512"
+          "desc": "California Poppy \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3512"
         },
         {
           "id": "Lower Intertidal Marsh",
@@ -498,7 +498,7 @@ window.PROJECT_DATA = {
         },
         {
           "id": "Salicornia virginica",
-          "desc": "Pickleweed — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=12001"
+          "desc": "Pickleweed \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=12001"
         },
         {
           "id": "Baccharis pilularis",
@@ -514,19 +514,19 @@ window.PROJECT_DATA = {
   "plantCatalog": [
     {
       "id": "Botantical Name",
-      "desc": "Common Name — Hight"
+      "desc": "Common Name \u2014 Hight"
     },
     {
       "id": "Baccharis douglasii",
-      "desc": "Salt Marsh baccharis — 3'-6' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11368"
+      "desc": "Salt Marsh baccharis \u2014 3'-6' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11368"
     },
     {
       "id": "Lupinus arboreus",
-      "desc": "Yellow Bush Lupine — 4' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5106"
+      "desc": "Yellow Bush Lupine \u2014 4' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5106"
     },
     {
       "id": "Mimulus aurantiacus",
-      "desc": "Sticky Monkey flower — 4' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5489"
+      "desc": "Sticky Monkey flower \u2014 4' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=5489"
     },
     {
       "id": "Symphyotrichum chilense",
@@ -538,59 +538,59 @@ window.PROJECT_DATA = {
     },
     {
       "id": "Anaphalis margaritacea",
-      "desc": "Pearly Everlasting — 3' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=341"
+      "desc": "Pearly Everlasting \u2014 3' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=341"
     },
     {
       "id": "Artemisia douglasiana",
-      "desc": "Mugwort — 3' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=708"
+      "desc": "Mugwort \u2014 3' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=708"
     },
     {
       "id": "Calamagrostis nutkaensis",
-      "desc": "Nootka reedgrass — 4' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=1242"
+      "desc": "Nootka reedgrass \u2014 4' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=1242"
     },
     {
       "id": "Chlorogalum pomeridianum",
-      "desc": "Soap Plant — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2003"
+      "desc": "Soap Plant \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2003"
     },
     {
       "id": "Iris douglasii",
-      "desc": "Douglas iris — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4346"
+      "desc": "Douglas iris \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4346"
     },
     {
       "id": "Satureja douglasii",
-      "desc": "Yerba buena — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11541"
+      "desc": "Yerba buena \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=11541"
     },
     {
       "id": "Erigeron glaucus",
-      "desc": "Seaside Daisy — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3140"
+      "desc": "Seaside Daisy \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3140"
     },
     {
       "id": "Fragaria chiloensis",
-      "desc": "Coastal Strawberry — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3606"
+      "desc": "Coastal Strawberry \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3606"
     },
     {
       "id": "Frankenia salina",
-      "desc": "Alkali heath — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3612"
+      "desc": "Alkali heath \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3612"
     },
     {
       "id": "Grindelia stricta var. angustifolia",
-      "desc": "Marsh Gumplant — 3' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3968"
+      "desc": "Marsh Gumplant \u2014 3' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3968"
     },
     {
       "id": "Jaumea carnosa",
-      "desc": "Jaumea — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4424"
+      "desc": "Jaumea \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4424"
     },
     {
       "id": "Limonium californicum",
-      "desc": "Sea lavander — 18 — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4839"
+      "desc": "Sea lavander \u2014 18 \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=4839"
     },
     {
       "id": "Distichlis spicata",
-      "desc": "Salt Grass — 2' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2743"
+      "desc": "Salt Grass \u2014 2' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=2743"
     },
     {
       "id": "Eschscholzia californica",
-      "desc": "California Poppy — 1' — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3512"
+      "desc": "California Poppy \u2014 1' \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=3512"
     },
     {
       "id": "Lower Intertidal Marsh",
@@ -598,7 +598,7 @@ window.PROJECT_DATA = {
     },
     {
       "id": "Salicornia virginica",
-      "desc": "Pickleweed — http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=12001"
+      "desc": "Pickleweed \u2014 http://www.calflora.org/cgi-bin/species_query.cgi?where-calrecnum=12001"
     },
     {
       "id": "Baccharis pilularis",
@@ -742,7 +742,7 @@ window.PROJECT_DATA = {
     "Q6,2": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_2_51598656235.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_2_51598656235.jpg",
         "notes": "West_Marsh_6_2_51598656235"
       },
       {
@@ -757,7 +757,7 @@ window.PROJECT_DATA = {
     "Q6,4": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_4_51597758736.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_4_51597758736.jpg",
         "notes": "West_Marsh_6_4_51597758736",
         "rot": 270
       },
@@ -773,7 +773,7 @@ window.PROJECT_DATA = {
     "Q6,8": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_8_51597758696.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_8_51597758696.jpg",
         "notes": "West_Marsh_6_8_51597758696"
       },
       {
@@ -785,7 +785,7 @@ window.PROJECT_DATA = {
     "Q6,10": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_10_5_51597974733.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_10_5_51597974733.jpg",
         "notes": "West_Marsh_6_10_5_51597974733"
       },
       {
@@ -797,7 +797,7 @@ window.PROJECT_DATA = {
     "Q6,12": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_12_34_51597974638.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_12_34_51597974638.jpg",
         "notes": "West_Marsh_6_12_34_51597974638"
       },
       {
@@ -809,7 +809,7 @@ window.PROJECT_DATA = {
     "Q6,0": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_0_51597761251.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_0_51597761251.jpg",
         "notes": ""
       },
       {
@@ -825,7 +825,7 @@ window.PROJECT_DATA = {
     "Q6,6": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
+        "file": "study_2021/study_2021/West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
         "notes": ""
       },
       {
@@ -837,7 +837,7 @@ window.PROJECT_DATA = {
     "Q13,0": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_13_0_51597758421.jpg",
+        "file": "study_2021/study_2021/West_Marsh_13_0_51597758421.jpg",
         "notes": ""
       },
       {
@@ -852,7 +852,7 @@ window.PROJECT_DATA = {
     "Q13,2": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_13_2_51597758401.jpg",
+        "file": "study_2021/study_2021/West_Marsh_13_2_51597758401.jpg",
         "notes": ""
       },
       {
@@ -867,7 +867,7 @@ window.PROJECT_DATA = {
     "Q13,4": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_13_4_51597956808.jpg",
+        "file": "study_2021/study_2021/West_Marsh_13_4_51597956808.jpg",
         "notes": ""
       },
       {
@@ -882,7 +882,7 @@ window.PROJECT_DATA = {
     "Q13,6": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_13_6_51596921647.jpg",
+        "file": "study_2021/study_2021/West_Marsh_13_6_51596921647.jpg",
         "notes": ""
       },
       {
@@ -897,7 +897,7 @@ window.PROJECT_DATA = {
     "Q13,8": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_13_8_51597974498.jpg",
+        "file": "study_2021/study_2021/West_Marsh_13_8_51597974498.jpg",
         "notes": ""
       },
       {
@@ -912,7 +912,7 @@ window.PROJECT_DATA = {
     "Q13,10": [
       {
         "date": "2021-10-16",
-        "file": "West_Marsh_13_10_51598401354.jpg",
+        "file": "study_2021/study_2021/West_Marsh_13_10_51598401354.jpg",
         "notes": ""
       },
       {

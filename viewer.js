@@ -2644,3 +2644,58 @@ App.syncAddPhotoBanner = function () {
     injectRedDeleteButtons();
   }
 })();
+
+// Automatically Bake Full "folder/filename" Paths Into Photo Records When Selecting a New Folder or Adding Photos
+(function autoBakeFolderPathsOnSave() {
+  function bakeAllRecordsInMemory() {
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+    const allDateFolders = Object.assign(
+      {},
+      (window.PROJECT_DATA && window.PROJECT_DATA.dateFolders) || {},
+      (activeProj && activeProj.dateFolders) || {},
+      App.dateFolders || {}
+    );
+
+    const bakeMap = recMap => {
+      if (!recMap || typeof recMap !== "object") return;
+      Object.values(recMap).forEach(recs => {
+        (recs || []).forEach(r => {
+          const val = (r.file || r.id || "").trim();
+          if (!val || val.startsWith("http://") || val.startsWith("https://") || val.startsWith("data:")) return;
+          const folder = (r.folder || allDateFolders[r.date] || "").replace(/^\.?\//, "").replace(/\/+$/, "");
+          const cleanVal = val.replace(/^\.?\//, "");
+          if (!cleanVal.includes("/") && folder) {
+            r.file = `${folder}/${cleanVal}`;
+            r.folder = folder;
+          } else if (cleanVal.includes("/")) {
+            r.folder = cleanVal.rsplit ? cleanVal.rsplit("/", 1)[0] : cleanVal.substring(0, cleanVal.lastIndexOf("/"));
+          }
+        });
+      });
+    };
+
+    bakeMap(App.records);
+    if (activeProj) bakeMap(activeProj.records);
+    if (window.PROJECT_DATA) {
+      bakeMap(window.PROJECT_DATA.records);
+      (window.PROJECT_DATA.projects || []).forEach(p => bakeMap(p.records));
+    }
+  }
+
+  // Wrap App.silentSaveProjects so any save (folder selection, adding photo, editing photo) bakes full paths first
+  const origSilentSave = App.silentSaveProjects;
+  if (typeof origSilentSave === "function") {
+    App.silentSaveProjects = function () {
+      bakeAllRecordsInMemory();
+      return origSilentSave.apply(this, arguments);
+    };
+  }
+
+  // Also trigger immediately when clicking Save in Add Photo (#pSaveBtn) or Photo Folder (#folderBtn)
+  ["pSaveBtn", "editPSaveBtn", "saveBtn"].forEach(id => {
+    const btn = $(id);
+    if (btn) {
+      btn.addEventListener("click", () => setTimeout(bakeAllRecordsInMemory, 10), true);
+    }
+  });
+})();

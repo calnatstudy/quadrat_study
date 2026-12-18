@@ -137,190 +137,217 @@ window.PROJECT_DATA = {
         "Q6,2": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_2_51598656235.jpg",
-            "notes": "West_Marsh_6_2_51598656235"
+            "file": "study_2021/West_Marsh_6_2_51598656235.jpg",
+            "notes": "West_Marsh_6_2_51598656235",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 2.jpg",
+            "file": "study_2026_nov/WEST 6 2.jpg",
             "notes": "",
             "zoom": 1.8,
             "panX": -53,
-            "panY": -24
+            "panY": -24,
+            "folder": "study_2026_nov"
           }
         ],
         "Q6,4": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_4_51597758736.jpg",
+            "file": "study_2021/West_Marsh_6_4_51597758736.jpg",
             "notes": "West_Marsh_6_4_51597758736",
-            "rot": 270
+            "rot": 270,
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 4.jpg",
+            "file": "study_2026_nov/WEST 6 4.jpg",
             "notes": "",
             "zoom": 1.6,
             "panX": -48,
-            "panY": 25
+            "panY": 25,
+            "folder": "study_2026_nov"
           }
         ],
         "Q6,8": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_8_51597758696.jpg",
-            "notes": "West_Marsh_6_8_51597758696"
+            "file": "study_2021/West_Marsh_6_8_51597758696.jpg",
+            "notes": "West_Marsh_6_8_51597758696",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 8.jpg",
-            "notes": ""
+            "file": "study_2026_nov/WEST 6 8.jpg",
+            "notes": "",
+            "folder": "study_2026_nov"
           }
         ],
         "Q6,10": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_10_5_51597974733.jpg",
-            "notes": "West_Marsh_6_10_5_51597974733"
+            "file": "study_2021/West_Marsh_6_10_5_51597974733.jpg",
+            "notes": "West_Marsh_6_10_5_51597974733",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 10.jpg",
-            "notes": ""
+            "file": "study_2026_nov/WEST 6 10.jpg",
+            "notes": "",
+            "folder": "study_2026_nov"
           }
         ],
         "Q6,12": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_12_34_51597974638.jpg",
-            "notes": "West_Marsh_6_12_34_51597974638"
+            "file": "study_2021/West_Marsh_6_12_34_51597974638.jpg",
+            "notes": "West_Marsh_6_12_34_51597974638",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 12.jpg",
-            "notes": ""
+            "file": "study_2026_nov/WEST 6 12.jpg",
+            "notes": "",
+            "folder": "study_2026_nov"
           }
         ],
         "Q6,0": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_0_51597761251.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_6_0_51597761251.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 0.jpg",
+            "file": "study_2026_nov/WEST 6 0.jpg",
             "notes": "",
             "zoom": 1,
             "panX": 3,
             "panY": -14,
-            "rot": 180
+            "rot": 180,
+            "folder": "study_2026_nov"
           }
         ],
         "Q6,6": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 6 6.jpg",
-            "notes": ""
+            "file": "study_2026_nov/WEST 6 6.jpg",
+            "notes": "",
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,0": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_13_0_51597758421.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_13_0_51597758421.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 13 0.jpg",
+            "file": "study_2026_nov/WEST 13 0.jpg",
             "notes": "",
             "zoom": 1.6,
             "panX": -61,
-            "panY": 20
+            "panY": 20,
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,2": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_13_2_51597758401.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_13_2_51597758401.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 13 2.jpg",
+            "file": "study_2026_nov/WEST 13 2.jpg",
             "notes": "",
             "zoom": 1.4,
             "panX": -23,
-            "panY": -11
+            "panY": -11,
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,4": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_13_4_51597956808.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_13_4_51597956808.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 13 4.jpg",
+            "file": "study_2026_nov/WEST 13 4.jpg",
             "notes": "",
             "zoom": 2.6,
             "panX": -127,
-            "panY": 24
+            "panY": 24,
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,6": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_13_6_51596921647.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_13_6_51596921647.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 13 6.jpg",
+            "file": "study_2026_nov/WEST 13 6.jpg",
             "notes": "",
             "zoom": 3.6,
             "panX": -79,
-            "panY": -42
+            "panY": -42,
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,8": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_13_8_51597974498.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_13_8_51597974498.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 13 8.jpg",
+            "file": "study_2026_nov/WEST 13 8.jpg",
             "notes": "",
             "zoom": 4.6,
             "panX": -130,
-            "panY": 276
+            "panY": 276,
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,10": [
           {
             "date": "2021-10-16",
-            "file": "study_2021/study_2021/West_Marsh_13_10_51598401354.jpg",
-            "notes": ""
+            "file": "study_2021/West_Marsh_13_10_51598401354.jpg",
+            "notes": "",
+            "folder": "study_2021"
           },
           {
             "date": "2026-11-21",
-            "file": "WEST 13 10.jpg",
-            "notes": ""
+            "file": "study_2026_nov/WEST 13 10.jpg",
+            "notes": "",
+            "folder": "study_2026_nov"
           }
         ],
         "Q13,12": [
           {
             "date": "2026-11-21",
-            "file": "WEST 13 12.jpg",
-            "notes": ""
+            "file": "study_2026_nov/WEST 13 12.jpg",
+            "notes": "",
+            "folder": "study_2026_nov"
           }
         ]
       },
@@ -742,190 +769,217 @@ window.PROJECT_DATA = {
     "Q6,2": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_2_51598656235.jpg",
-        "notes": "West_Marsh_6_2_51598656235"
+        "file": "study_2021/West_Marsh_6_2_51598656235.jpg",
+        "notes": "West_Marsh_6_2_51598656235",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 2.jpg",
+        "file": "study_2026_nov/WEST 6 2.jpg",
         "notes": "",
         "zoom": 1.8,
         "panX": -53,
-        "panY": -24
+        "panY": -24,
+        "folder": "study_2026_nov"
       }
     ],
     "Q6,4": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_4_51597758736.jpg",
+        "file": "study_2021/West_Marsh_6_4_51597758736.jpg",
         "notes": "West_Marsh_6_4_51597758736",
-        "rot": 270
+        "rot": 270,
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 4.jpg",
+        "file": "study_2026_nov/WEST 6 4.jpg",
         "notes": "",
         "zoom": 1.6,
         "panX": -48,
-        "panY": 25
+        "panY": 25,
+        "folder": "study_2026_nov"
       }
     ],
     "Q6,8": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_8_51597758696.jpg",
-        "notes": "West_Marsh_6_8_51597758696"
+        "file": "study_2021/West_Marsh_6_8_51597758696.jpg",
+        "notes": "West_Marsh_6_8_51597758696",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 8.jpg",
-        "notes": ""
+        "file": "study_2026_nov/WEST 6 8.jpg",
+        "notes": "",
+        "folder": "study_2026_nov"
       }
     ],
     "Q6,10": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_10_5_51597974733.jpg",
-        "notes": "West_Marsh_6_10_5_51597974733"
+        "file": "study_2021/West_Marsh_6_10_5_51597974733.jpg",
+        "notes": "West_Marsh_6_10_5_51597974733",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 10.jpg",
-        "notes": ""
+        "file": "study_2026_nov/WEST 6 10.jpg",
+        "notes": "",
+        "folder": "study_2026_nov"
       }
     ],
     "Q6,12": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_12_34_51597974638.jpg",
-        "notes": "West_Marsh_6_12_34_51597974638"
+        "file": "study_2021/West_Marsh_6_12_34_51597974638.jpg",
+        "notes": "West_Marsh_6_12_34_51597974638",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 12.jpg",
-        "notes": ""
+        "file": "study_2026_nov/WEST 6 12.jpg",
+        "notes": "",
+        "folder": "study_2026_nov"
       }
     ],
     "Q6,0": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_0_51597761251.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_6_0_51597761251.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 0.jpg",
+        "file": "study_2026_nov/WEST 6 0.jpg",
         "notes": "",
         "zoom": 1,
         "panX": 3,
         "panY": -14,
-        "rot": 180
+        "rot": 180,
+        "folder": "study_2026_nov"
       }
     ],
     "Q6,6": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_6_8_68_image_67179521_51598653730_likely6_6_quadrat.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 6 6.jpg",
-        "notes": ""
+        "file": "study_2026_nov/WEST 6 6.jpg",
+        "notes": "",
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,0": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_13_0_51597758421.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_13_0_51597758421.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 13 0.jpg",
+        "file": "study_2026_nov/WEST 13 0.jpg",
         "notes": "",
         "zoom": 1.6,
         "panX": -61,
-        "panY": 20
+        "panY": 20,
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,2": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_13_2_51597758401.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_13_2_51597758401.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 13 2.jpg",
+        "file": "study_2026_nov/WEST 13 2.jpg",
         "notes": "",
         "zoom": 1.4,
         "panX": -23,
-        "panY": -11
+        "panY": -11,
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,4": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_13_4_51597956808.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_13_4_51597956808.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 13 4.jpg",
+        "file": "study_2026_nov/WEST 13 4.jpg",
         "notes": "",
         "zoom": 2.6,
         "panX": -127,
-        "panY": 24
+        "panY": 24,
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,6": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_13_6_51596921647.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_13_6_51596921647.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 13 6.jpg",
+        "file": "study_2026_nov/WEST 13 6.jpg",
         "notes": "",
         "zoom": 3.6,
         "panX": -79,
-        "panY": -42
+        "panY": -42,
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,8": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_13_8_51597974498.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_13_8_51597974498.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 13 8.jpg",
+        "file": "study_2026_nov/WEST 13 8.jpg",
         "notes": "",
         "zoom": 4.6,
         "panX": -130,
-        "panY": 276
+        "panY": 276,
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,10": [
       {
         "date": "2021-10-16",
-        "file": "study_2021/study_2021/West_Marsh_13_10_51598401354.jpg",
-        "notes": ""
+        "file": "study_2021/West_Marsh_13_10_51598401354.jpg",
+        "notes": "",
+        "folder": "study_2021"
       },
       {
         "date": "2026-11-21",
-        "file": "WEST 13 10.jpg",
-        "notes": ""
+        "file": "study_2026_nov/WEST 13 10.jpg",
+        "notes": "",
+        "folder": "study_2026_nov"
       }
     ],
     "Q13,12": [
       {
         "date": "2026-11-21",
-        "file": "WEST 13 12.jpg",
-        "notes": ""
+        "file": "study_2026_nov/WEST 13 12.jpg",
+        "notes": "",
+        "folder": "study_2026_nov"
       }
     ]
   },

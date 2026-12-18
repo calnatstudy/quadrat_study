@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadrat Study Explorer</title>
+        <div style="margin-top:2px;margin-bottom:4px;"><a href="readme.html" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:600;color:#0284c7;text-decoration:none;display:inline-flex;align-items:center;gap:4px;" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">📄 Project README &amp; Documentation ↗</a></div>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css?v=1796703140" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <header class="bg-slate-900 border-b border-slate-800 px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-lg font-bold text-emerald-400">🌿 Quadrat Study Explorer</h1>
+      <div id="projectBar" class="inline-flex items-center gap-1.5">
+        <span class="text-xs font-bold text-slate-600">Project:</span>
+        <select id="projectSelect" class="sleek-drop" title="Switch Landscape Project"></select>
+        <button type="button" id="renameProjBtn" class="sleek-drop" title="Rename Current Project">✏️</button>
+        <button type="button" id="newProjBtn" class="sleek-drop" title="Create New Landscape Project">+ New Project</button>
+        <button type="button" id="delProjBtn" class="sleek-drop" title="Delete Current Project" style="color:#be123c">🗑️</button>
+      </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-2 bg-slate-800 px-3 py-1 rounded border border-slate-700 text-xs">
+        <span class="text-emerald-400 font-semibold">📅 Survey Date:</span>
+        <select id="gDate" class="bg-slate-900 border border-slate-600 rounded px-2 py-1 text-white"></select>
+      </div>
+      <button id="folderBtn" class="bg-amber-700 hover:bg-amber-600 text-white text-xs font-semibold px-3 py-1.5 rounded">📂 Set Survey Folder</button>
+      <button type="button" id="phoneModeBtn" class="panel-toggle-btn" title="Toggle Phone Mode (Map on Top + Expanded Inspector Below)">📱 Phone Mode</button>
+      <button type="button" id="toggleLeftBtn" class="panel-toggle-btn" title="Collapse or Show Landscape Plan">⇤ Collapse Map</button>
+      <button type="button" id="toggleRightBtn" class="panel-toggle-btn" title="Collapse or Show Quadrat Inspector">Collapse Inspector ⇥</button>
+      <label class="panel-toggle-btn cursor-pointer" title="Import Plant List CSV (Column A = Number/Code, Column B = Short Description)">
+        🌱 Load Plants CSV
+        <input id="plantCsvInput" type="file" accept=".csv,text/csv" style="display:none" />
+      </label>
+      <button type="button" id="genReportBtn" class="panel-toggle-btn" title="Generate PDF Report for Active Landscape Project">📄 Generate PDF Report</button>
+      <button id="saveBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded">
+        💾 Save & Download data.js
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4">
+    <section id="leftSection" class="md:col-span-6 bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="inline-flex items-center gap-1.5">
+            <select id="planDateDrop" class="sleek-drop" title="Select Survey Date"></select>
+            <button type="button" id="planAddDateBtn" class="sleek-drop" title="Add Survey Date">+ Add Date</button>
+          </div>
+        <div class="flex gap-2">
+          <div class="flex items-center bg-slate-800 rounded border border-slate-700 overflow-hidden">
+            <button type="button" id="mapZOut" class="px-2 py-1 text-xs hover:bg-slate-700" title="Scale Down Plan">−</button>
+            <button type="button" id="mapZRes" class="px-2 py-1 text-[11px] font-mono text-emerald-400 hover:bg-slate-700" title="Reset Plan Scale">100%</button>
+            <button type="button" id="mapZIn" class="px-2 py-1 text-xs hover:bg-slate-700" title="Scale Up Plan">+</button>
+          </div>
+          <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-xs px-2.5 py-1 rounded border border-slate-700">
+            📁 Load Plan
+            <input id="planInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="editBtn" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 font-semibold text-xs px-3 py-1.5 rounded border border-amber-500">
+            ✏️ Mark / Add Quadrats: OFF
+          </button>
+        </div>
+      </div>
+
+      <div id="editTip" class="hidden mb-2 bg-amber-950/60 border border-amber-600/50 text-amber-200 text-xs px-3 py-1.5 rounded flex justify-between">
+        <span><b>Click</b> or <b>drag</b> to mark quadrats. Drag box to move, corner to resize.</span>
+        <button id="clearBtn" class="underline">Clear</button>
+      </div>
+
+      <div id="mapViewport" class="w-full my-auto bg-slate-950 rounded border border-slate-700 overflow-auto max-h-[70vh]">
+        <div id="stage" class="relative w-full select-none">
+          <img id="planImg" src="" alt="Landscape Plan" class="w-full h-auto block pointer-events-none" />
+          <div id="qLayer" class="absolute inset-0"></div>
+          <div id="preview" class="hidden absolute border-2 border-dashed border-amber-400 bg-amber-400/30 pointer-events-none"></div>
+        </div>
+      </div>
+
+
+    </section>
+
+    
+    <!-- Mobile / Phone Mode Expandable Inspector Bar -->
+    <button type="button" id="phoneInspectorBar" class="hidden w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-between shadow-sm">
+      <span id="phoneBarLabel">▼ Show Quadrat Inspector &amp; Comparison</span>
+      <span id="phoneBarQuadrat" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px]"></span>
+    </button>
+    <section id="rightSection" class="md:col-span-6 bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col">
+      <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-800/80">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Quadrat Inspector & Comparison</span>
+        
+      </div>
+      <div id="emptyBox" class="flex-1 flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-slate-800 rounded-xl text-xs text-slate-400">
+        <p class="text-sm font-bold text-slate-200 mb-1">No Quadrat Selected</p>
+        <p>Load your plan, turn <b>Mark Quadrats ON</b> to place boxes, then click <b>Save & Download data.js</b>.</p>
+      </div>
+
+      <div id="panel" class="hidden flex-1 flex flex-col">
+        <!-- 1. Compact Single-Line Active Quadrat & Controls Bar -->
+        <div id="activeBanner" class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 mb-2 rounded-lg">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <select id="qSelectDrop" class="sleek-drop sleek-drop-emerald" title="Switch Quadrat"></select>
+            <span id="qTitle" class="hidden"></span>
+            <button type="button" id="renameQBtn" class="px-2 py-1 text-xs rounded" title="Rename Quadrat">✏️</button>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="syncZoomBtn" class="px-2 py-1 text-xs rounded" title="Toggle Synchronized Zoom">🔗 Sync: ON</button>
+            <div class="inline-flex items-center">
+              <button type="button" id="zOutBtn" class="px-1.5 py-1 text-xs" title="Zoom Out">−</button>
+              <button type="button" id="zResetBtn" class="px-1.5 py-1 text-[11px] font-mono" title="Reset Zoom">100%</button>
+              <button type="button" id="zInBtn" class="px-1.5 py-1 text-xs" title="Zoom In">+</button>
+            </div>
+            
+            <button id="addPhotoBtn" class="px-2.5 py-1 text-xs rounded font-semibold text-white">+ Add Photo</button>
+          </div>
+        </div>
+
+        <!-- 2. Picture / Comparison Viewer Immediately Below Title -->
+        <div id="vSlide" class="hidden flex-col justify-center">
+          <div class="cmp-box border border-slate-700" id="sBox">
+            <img id="imgB" class="cmp-img" referrerpolicy="no-referrer" />
+            <span id="bB" class="absolute top-2 right-2 z-10 bg-slate-900/80 text-xs px-2 py-0.5 rounded"></span>
+            <div class="cmp-ov" id="ovBox">
+              <img id="imgA" referrerpolicy="no-referrer" />
+              <span id="bA" class="absolute top-2 left-2 z-10 bg-emerald-950/90 text-emerald-300 text-xs px-2 py-0.5 rounded"></span>
+            </div>
+            <div class="handle z-20" id="hdl">↔</div>
+          </div>
+        </div>
+
+        <div id="vSide" class="grid grid-cols-2 gap-3">
+          <div class="side-card bg-slate-950 rounded border border-slate-800 flex flex-col">
+            <div class="side-viewport">
+              <img id="sImgA" referrerpolicy="no-referrer" />
+            </div>
+            <div class="p-2 text-xs bg-slate-950 border-t border-slate-800">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <b id="sDateA" class="text-emerald-400"></b>
+                <div class="flex items-center bg-slate-900 rounded border border-slate-700 overflow-hidden">
+                  <button type="button" id="zOutL" class="px-1.5 py-0.5 text-[11px] hover:bg-slate-800">−</button>
+                  <button type="button" id="zResL" class="px-1.5 py-0.5 text-[10px] font-mono text-emerald-400 hover:bg-slate-800">100%</button>
+                  <button type="button" id="zInL" class="px-1.5 py-0.5 text-[11px] hover:bg-slate-800">+</button>
+                </div>
+              </div>
+              <p id="sNoteA" class="text-slate-300"></p>
+              <div class="mt-2 pt-2 border-t border-slate-800/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-emerald-400">🌿 Assigned Plants (<span id="pDateLblA">—</span>)</span>
+                  <button type="button" id="assignPlantsBtnA" class="px-2 py-0.5 text-[11px] rounded font-semibold bg-emerald-700 hover:bg-emerald-600 text-white">🌿 Assign Plants</button>
+                </div>
+                <div id="assignedPlantsListA" class="flex flex-wrap gap-1"></div>
+              </div>
+            </div>
+          </div>
+          <div class="side-card bg-slate-950 rounded border border-slate-800 flex flex-col">
+            <div class="side-viewport">
+              <img id="sImgB" referrerpolicy="no-referrer" />
+            </div>
+            <div class="p-2 text-xs bg-slate-950 border-t border-slate-800">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <b id="sDateB" class="text-sky-400"></b>
+                <div class="flex items-center bg-slate-900 rounded border border-slate-700 overflow-hidden">
+                  <button type="button" id="zOutR" class="px-1.5 py-0.5 text-[11px] hover:bg-slate-800">−</button>
+                  <button type="button" id="zResR" class="px-1.5 py-0.5 text-[10px] font-mono text-sky-400 hover:bg-slate-800">100%</button>
+                  <button type="button" id="zInR" class="px-1.5 py-0.5 text-[11px] hover:bg-slate-800">+</button>
+                </div>
+              </div>
+              <p id="sNoteB" class="text-slate-300"></p>
+              <div class="mt-2 pt-2 border-t border-slate-800/80 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-sky-400">🌿 Assigned Plants (<span id="pDateLblB">—</span>)</span>
+                  <button type="button" id="assignPlantsBtnB" class="px-2 py-0.5 text-[11px] rounded font-semibold bg-sky-700 hover:bg-sky-600 text-white">🌿 Assign Plants</button>
+                </div>
+                <div id="assignedPlantsListB" class="flex flex-wrap gap-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. All Controls & Buttons Below the Picture -->
+        <div class="mt-3 pt-3 border-t border-slate-800 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="mSlide" class="px-2.5 py-1 text-xs rounded bg-emerald-600 text-white">Slider</button>
+              <button id="mSide" class="px-2.5 py-1 text-xs rounded bg-slate-800 text-slate-300">Side-by-Side</button>
+              <button type="button" id="popOutBtn" class="px-2.5 py-1 text-xs rounded bg-indigo-600 hover:bg-indigo-500 text-white font-medium" title="Open Comparison in New Window">🗗 Pop Out</button>
+            </div>
+          </div>
+
+          <div id="pills" class="flex flex-wrap gap-1.5"></div>
+
+          <div id="cmpColumnsGrid" class="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-200">
+            <!-- Left Column: Baseline Dropdown + Baseline Notes Below -->
+            <div class="bg-slate-800/50 p-2.5 rounded border border-slate-700/70 flex flex-col gap-2 min-w-0">
+              <div>
+                <label for="selA" class="text-emerald-400 font-semibold block mb-1">Baseline (Left)</label>
+                <select id="selA" class="w-full rounded p-1.5"></select>
+              </div>
+              <div>
+                <label for="mA" class="text-emerald-400 font-semibold block mb-1">Baseline Notes:</label>
+                <textarea id="mA" rows="1" placeholder="Notes (20 chars)..." class="note-expandable w-full rounded p-1.5 focus:outline-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Right Column: Comparison Dropdown + Comparison Notes Below -->
+            <div class="bg-slate-800/50 p-2.5 rounded border border-slate-700/70 flex flex-col gap-2 min-w-0">
+              <div>
+                <label for="selB" class="text-sky-400 font-semibold block mb-1">Comparison (Right)</label>
+                <select id="selB" class="w-full rounded p-1.5"></select>
+              </div>
+              <div>
+                <label for="mB" class="text-sky-400 font-semibold block mb-1">Comparison Notes:</label>
+                <textarea id="mB" rows="1" placeholder="Notes (20 chars)..." class="note-expandable w-full rounded p-1.5 focus:outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-slate-800 text-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span id="qPhotoHeader" class="font-semibold uppercase tracking-wider text-slate-400">Photos for quadrat</span>
+          </div>
+          <div id="qPhotoList" class="flex flex-col gap-1.5 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+      
+      <!-- Collapsible Assigned Plants Drawer (Read/Browse View) -->
+      <details id="plantDrawer" class="mt-3 pt-3 border-t border-slate-200 group">
+        <summary class="cursor-pointer list-none select-none">
+          <div class="pd-left">
+            <span class="pd-dot"></span>
+            <span id="plantDrawerTitle">Assigned Plants</span>
+          </div>
+          <div class="pd-right">
+            <button type="button" id="copyPlantsBtn" title="Copy assigned plants list to clipboard">📋 Copy</button>
+            <span id="plantCountBadge">0 plants</span>
+            <span class="pd-chevron">▾</span>
+          </div>
+        </summary>
+        <div class="pd-body">
+          <div id="assignedPlantsList"></div>
+        </div>
+      </details>
+
+      <!-- Collapsible Added Quadrats Drawer on Right Panel -->
+      <details id="qDrawer" class="mt-3 pt-3 border-t border-slate-200 group">
+        <summary class="cursor-pointer list-none select-none">
+          <div class="qd-left">
+            <span class="qd-dot"></span>
+            <span id="qDrawerTitle">Added Quadrats</span>
+          </div>
+          <div class="qd-right">
+            <span id="qCountBadge">0 quadrats</span>
+            <span class="qd-chevron">▾</span>
+          </div>
+        </summary>
+        <div class="qd-body">
+          <div id="globalDatesBar" class="flex flex-col gap-1.5 mb-2 pb-2 border-b border-slate-200"></div>
+          <div id="qList" class="flex flex-col gap-1.5 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div id="qModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-sm w-full p-4 space-y-3 text-xs">
+      <h3 class="text-sm font-bold">New Quadrat</h3>
+      <input id="qIdIn" placeholder="ID (e.g. Q-01)" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" />
+      <input id="qLblIn" placeholder="Description" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" />
+      <div class="flex justify-end gap-2">
+        <button id="cancelQBtn" class="px-3 py-1 bg-slate-800 rounded">Cancel</button>
+        <button id="confirmQBtn" class="px-3 py-1 bg-emerald-600 rounded font-semibold">Add</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Dedicated Edit Photo Modal -->
+    <!-- Edit / Remove Quadrat Modal -->
+    <!-- Multi-Select Plant Assignment Modal -->
+  <div id="plantModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="rounded-xl max-w-md w-full p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-300 pb-2">
+        <h3 class="text-sm font-bold">🌿 Select Plants — <span id="pmContext"></span></h3>
+        <button type="button" id="closePlantModalBtn" class="text-sm font-bold px-1.5">✕</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <input id="plantSearchIn" type="text" placeholder="Filter by plant # or description..." class="flex-1 rounded p-1.5" />
+        <button type="button" id="plantClearAllBtn" class="px-2 py-1 text-[11px] rounded">Clear All</button>
+      </div>
+      <div id="plantCheckList" class="flex flex-col gap-1 max-h-64 overflow-y-auto border border-slate-300 rounded-lg p-2"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-300">
+        <span id="pmSelectedCount" class="text-[11px] font-semibold">0 selected</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="cancelPlantBtn" class="px-3 py-1.5 rounded">Cancel</button>
+          <button type="button" id="savePlantBtn" class="px-3.5 py-1.5 rounded font-semibold text-white">Apply Selection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="editQuadratModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="rounded-xl max-w-sm w-full p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h3 class="text-sm font-bold">✏️ Edit Quadrat — <span id="eqHeaderId"></span></h3>
+        <button type="button" id="closeEqBtn" class="text-sm font-bold px-1">✕</button>
+      </div>
+      <div>
+        <label class="block mb-1 font-medium">Quadrat ID</label>
+        <input id="eqIdIn" placeholder="e.g. Q6,0" class="w-full rounded p-2" />
+      </div>
+      <div>
+        <label class="block mb-1 font-medium">Location / Description</label>
+        <input id="eqLblIn" placeholder="e.g. quadrat 6,0" class="w-full rounded p-2" />
+      </div>
+      <div class="pt-2 border-t border-slate-300 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label class="font-medium"><span id="eqPhotoHeaderLabel">Photo</span></label>
+          <button type="button" id="eqRemovePhotoBtn" class="hidden px-2 py-0.5 text-[11px] rounded" style="color:#be123c">Remove Photo</button>
+        </div>
+        <button type="button" id="eqPickFileBtn" class="w-full text-center rounded p-1.5 font-medium">
+          📁 Choose / Replace Local Image
+        </button>
+        <input id="eqPhotoFile" type="file" accept="image/*" style="display:none" />
+        <input id="eqPhotoLink" placeholder="Filename (e.g. IMG_9643.jpg) or Drive ID / URL" class="w-full rounded p-2" />
+      </div>
+      <div id="eqFooterRow" class="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-300">
+        <button type="button" id="deleteEqBtn" class="px-2.5 py-1.5 bg-rose-700 hover:bg-rose-600 text-white rounded font-semibold">🗑️ Remove</button>
+        <div class="inline-flex items-center gap-1.5">
+          <button type="button" id="cancelEqBtn" class="px-2.5 py-1.5 rounded border border-slate-600">Cancel</button>
+          <button type="button" id="saveEqBtn" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-semibold">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="editPhotoModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-xl max-w-md w-full p-5 space-y-3 text-xs shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h3 class="text-sm font-bold text-amber-300">✏️ Edit Photo — <span id="editQid" class="text-white"></span></h3>
+        <button type="button" id="closeEditPBtn" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <div>
+        <label class="block text-slate-400 mb-1">Survey Date</label>
+        <input id="editPDate" type="date" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" />
+      </div>
+      <div class="space-y-1.5">
+        <label class="block text-slate-400">Image Filename / Link</label>
+        <button type="button" id="editPickFileBtn" class="w-full text-center bg-slate-800 hover:bg-slate-700 border border-dashed border-amber-500/60 text-amber-300 rounded p-2 font-medium">
+          📁 Choose Different Local File
+        </button>
+        <input id="editPFile" type="file" accept="image/*" style="display:none" />
+        <input id="editPLink" placeholder="Filename (e.g. IMG_9643.jpg) or URL / Drive ID" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" />
+      </div>
+      <div>
+        <label class="block text-slate-400 mb-1">Field Notes</label>
+        <textarea id="editPNote" rows="3" placeholder="Enter field notes..." class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white resize-y"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button type="button" id="cancelEditPBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded text-slate-300">Cancel</button>
+        <button type="button" id="saveEditPBtn" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-500 rounded font-semibold text-white">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-sm w-full p-4 space-y-3 text-xs">
+      <h3 class="text-sm font-bold">Add Photo to <span id="mQid" class="text-emerald-400"></span></h3>
+      <select id="pDate" class="w-full rounded p-2" title="Select Project Survey Date"></select>
+      <div class="space-y-1.5">
+        <button type="button" id="pickFileBtn" class="w-full text-center bg-slate-800 hover:bg-slate-700 border border-dashed border-sky-500/60 text-sky-300 rounded p-2 font-medium">
+          📁 Pick Image File (saves filename only)
+        </button>
+        <input id="pFile" type="file" accept="image/*" style="display:none" />
+        <div id="pFileName" class="text-[11px] text-emerald-400 hidden"></div>
+        <input id="pLink" placeholder="Filename (e.g. IMG_9643.jpg) or URL / Drive ID" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" />
+      </div>
+      <input id="pNote" placeholder="Field notes / coverage %" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white" />
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelPBtn" class="px-3 py-1 bg-slate-800 rounded">Cancel</button>
+        <button type="button" id="savePBtn" class="px-3 py-1 bg-emerald-600 rounded font-semibold">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=6"></script>
+  <script src="state.js?v=6"></script>
+  <script src="grid.js?v=6"></script>
+  <script src="viewer.js?v=6"></script>
+</body>
+</html>
+

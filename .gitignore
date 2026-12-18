@@ -1,0 +1,19 @@
+# Secrets & TLS keys (never commit)
+.env
+key.pem
+cert.pem
+
+# Temporary & OS/Editor lock files
+~lock*
+*.swp
+.DS_Store
+__pycache__/
+
+# Large backup archives
+*.tar.gz
+backup_*.js
+
+# Keep fast web_photos/ for Cloudflare Pages; ignore huge 8MB raw camera originals if desired
+# (Remove the two lines below if you want raw full-resolution folders in Git too)
+study_2026_nov/
+study_2021/

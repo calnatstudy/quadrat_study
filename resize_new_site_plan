@@ -1,0 +1,38 @@
+python3 - << 'EOF'
+with open("state.js", "r", encoding="utf-8") as f:
+    st = f.read()
+
+# Compress newly loaded plan images in the browser before storing into App.planSrc / data.js
+old_reader_onload = '      ev => {\n      App.planSrc = ev.target.result;'
+new_reader_onload = '''      ev => {
+      const tmpImg = new Image();
+      tmpImg.onload = () => {
+        const maxDim = 2200;
+        let w = tmpImg.naturalWidth || tmpImg.width;
+        let h = tmpImg.naturalHeight || tmpImg.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+          else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+        }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(tmpImg, 0, 0, w, h);
+        App.planSrc = c.toDataURL("image/jpeg", 0.85);
+        $("planImg").src = App.planSrc;
+        const curProj = App.projects && App.projects.find(pr => pr.id === App.activeProjectId);
+        if (curProj) curProj.planImg = App.planSrc;
+        if (window.PROJECT_DATA) window.PROJECT_DATA.planImg = App.planSrc;
+        if (App.silentSaveProjects) App.silentSaveProjects();
+      };
+      tmpImg.src = ev.target.result;
+      return;'''
+
+if old_reader_onload in st:
+    st = st.replace(old_reader_onload, new_reader_onload, 1)
+    with open("state.js", "w", encoding="utf-8") as f:
+        f.write(st)
+    print("Added automatic client-side plan image compression to state.js!")
+EOF
+
+node --check state.js && echo "state.js syntax OK!"
+

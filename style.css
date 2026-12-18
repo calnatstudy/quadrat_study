@@ -1,0 +1,2070 @@
+.cmp-box {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  user-select: none;
+}
+
+.cmp-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cmp-ov {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  border-right: 3px solid #10b981;
+}
+
+.cmp-ov img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  background: #10b981;
+  color: #ffffff;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-weight: 700;
+}
+
+.q-box {
+  position: absolute;
+  transition: background-color 0.1s;
+}
+
+.grip {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  background: #f59e0b;
+  border: 1.5px solid #0f172a;
+  cursor: nwse-resize;
+}
+
+main {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 1rem !important;
+  align-items: start;
+}
+#stage {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+}
+#planImg {
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  margin: 0 !important;
+}
+#qLayer {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100%;
+  height: 100% !important;
+  line-height: normal;
+}
+#pModal.hidden, #qModal.hidden, .hidden {
+  display: none !important;
+}
+
+#imgA, #imgB, #sImgA, #sImgB {
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+}
+
+/* Strict containment so zoomed images never bleed outside their frames */
+.cmp-box, .cmp-ov, .side-card, .side-viewport {
+  position: relative !important;
+  overflow: hidden !important;
+  contain: paint !important;
+}
+.cmp-ov {
+  position: absolute !important;
+}
+.side-viewport {
+  width: 100%;
+  height: 240px;
+  background: #020617;
+}
+.side-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.side-viewport img {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.side-viewport img:active {
+  cursor: grabbing;
+}
+
+.rot-stem {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: #38bdf8;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.rot-handle {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #0284c7;
+  border: 1.5px solid #e0f2fe;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+.rot-handle:active {
+  cursor: grabbing;
+}
+
+#mapViewport {
+  overflow: auto !important;
+  max-height: 70vh;
+}
+
+/* Tablet & Phone Full Responsive Scaling */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1024px) {
+  header {
+    padding: 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+  header h1 {
+    font-size: 1rem !important;
+    width: 100%;
+  }
+  main {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0.5rem !important;
+    gap: 0.75rem !important;
+  }
+  main > section {
+    width: 100% !important;
+    padding: 0.75rem !important;
+  }
+  #mapViewport {
+    max-height: 52vh !important;
+  }
+  .cmp-box {
+    height: 260px !important;
+  }
+  .side-viewport {
+    height: 180px !important;
+  }
+  /* Larger finger-friendly handles on touch screens */
+  .grip {
+    width: 22px !important;
+    height: 22px !important;
+    right: -10px !important;
+    bottom: -10px !important;
+  }
+  .rot-handle {
+    width: 24px !important;
+    height: 24px !important;
+    top: -34px !important;
+    font-size: 13px !important;
+  }
+  .handle {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #vSide {
+    grid-template-columns: 1fr !important;
+  }
+  .side-viewport {
+    height: 210px !important;
+  }
+}
+
+/* Full-width map layout when right panel is collapsed */
+main.right-collapsed {
+  grid-template-columns: 1fr !important;
+}
+main.right-collapsed #rightSection {
+  display: none !important;
+}
+
+/* Full-width comparison layout when left panel is collapsed */
+main.left-collapsed {
+  grid-template-columns: 1fr !important;
+}
+main.left-collapsed #leftSection {
+  display: none !important;
+}
+
+/* Compact floating modal windows using system/default colors */
+#editQuadratModal, #editPhotoModal, #pModal, #qModal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+#editQuadratModal.hidden, #editPhotoModal.hidden, #pModal.hidden, #qModal.hidden {
+  display: none !important;
+}
+#editQuadratModal > div, #editPhotoModal > div, #pModal > div, #qModal > div {
+  width: 340px !important;
+  max-width: 92vw !important;
+  background-color: Canvas !important;
+  color: CanvasText !important;
+  border: 1px solid ButtonBorder !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  height: auto !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+}
+#editQuadratModal input, #editPhotoModal textarea, #editPhotoModal button, #editPhotoModal label, #editPhotoModal h3, #editPhotoModal span, #editPhotoModal div,
+#editPhotoModal input, #editPhotoModal textarea,
+#pModal input, #qModal input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#qDrawer summary::-webkit-details-marker, #qDrawer summary::marker {
+  display: none !important;
+  content: '' !important;
+}
+
+/* Clean, Modern Light Card & Dropdown Styling for Added Quadrats Drawer */
+#qDrawer summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 11px 15px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.2s ease !important;
+}
+#qDrawer summary:hover {
+  border-color: #10b981 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16) !important;
+}
+#qDrawer summary:active {
+  transform: translateY(0);
+}
+#qDrawer summary > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+#qDrawer summary > div:first-child > span:first-child {
+  display: inline-block !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 9999px !important;
+  background: #10b981 !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6) !important;
+}
+#qDrawer summary > div:first-child > span:nth-child(2) {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  letter-spacing: 0.01em !important;
+}
+#qDrawer summary > div:first-child > span:nth-child(3) {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: #e2e8f0 !important;
+  color: #475569 !important;
+}
+#qDrawer summary:hover > div:first-child > span:nth-child(3) {
+  color: #065f46 !important;
+  background: #d1fae5 !important;
+}
+#qDrawer summary > div:last-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+#qDrawer summary > div:last-child > span:first-child {
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border: 1px solid #86efac !important;
+}
+#qDrawer summary > div:last-child > span:last-child {
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: #ffe4e6 !important;
+  color: #be123c !important;
+  border: 1px solid #fda4af !important;
+}
+
+/* Matching Light Card Style for the Expanded Dropdown Panel & Rows */
+#qDrawer > div {
+  margin-top: 8px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+#qDrawer #globalDatesBar {
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+#qDrawer #globalDatesBar span {
+  color: #334155 !important;
+}
+#qDrawer #globalDatesBar > span.flex {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+#qDrawer #globalDatesBar > span.flex > button:first-child {
+  color: #0f172a !important;
+}
+#qDrawer #globalDatesBar > span.flex > button:first-child:hover {
+  background: #f1f5f9 !important;
+}
+#qDrawer #qList > div {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  transition: all 0.15s ease !important;
+}
+#qDrawer #qList > div:hover {
+  border-color: #94a3b8 !important;
+  background: #f8fafc !important;
+}
+#qDrawer #qList > div#activeQRow {
+  background: #ecfdf5 !important;
+  border: 2px solid #10b981 !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.18) !important;
+}
+#qDrawer #qList button {
+  color: #0f172a;
+}
+#qDrawer #qList .bg-sky-600 {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+#qDrawer #qList .bg-emerald-950\/90 {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+#qDrawer #qList .bg-rose-950\/70 {
+  background: #ffe4e6 !important;
+  color: #be123c !important;
+  border-color: #fda4af !important;
+}
+
+/* Modern Rounded Button Styling Matching the Light Card Theme */
+button, label[for="planInput"], #pickFileBtn, #editPickFileBtn {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  padding: 5px 11px !important;
+  border: 1px solid #cbd5e1 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+button:hover, label[for="planInput"]:hover, #pickFileBtn:hover, #editPickFileBtn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
+  border-color: #94a3b8 !important;
+  transform: translateY(-0.5px);
+}
+button:active {
+  transform: translateY(0);
+}
+
+/* Primary & Semantic Action Buttons */
+#saveBtn, #confirmQBtn, #savePBtn, #saveEqBtn, #mSlide.bg-emerald-600, #mSide.bg-emerald-600 {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+#saveBtn:hover, #confirmQBtn:hover, #savePBtn:hover, #saveEqBtn:hover {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 100%) !important;
+}
+
+#addPhotoBtn, #addDateBtn, #inlineAddDateBtn, #expandLeftBtn, #qDrawer .bg-sky-600 {
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%) !important;
+  border-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+#addPhotoBtn:hover, #addDateBtn:hover, #inlineAddDateBtn:hover, #expandLeftBtn:hover {
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%) !important;
+}
+
+#popOutBtn {
+  background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%) !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+#delDateBtn, #deleteEqBtn, #clearBtn {
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%) !important;
+  border-color: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+/* Compact Pill & Icon Buttons inside Lists & Toolbars */
+#qDrawer button, #qPhotoList button, #pills button, #zOutBtn, #zResetBtn, #zInBtn, #zOutL, #zResL, #zInL, #zOutR, #zResR, #zInR, #mapZOut, #mapZRes, #mapZIn {
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+  border-radius: 7px !important;
+}
+
+/* Keep Status Badges inside Added Quadrats Crisp */
+#qDrawer .bg-emerald-950\/90 {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+#qDrawer .bg-rose-950\/70 {
+  background: #ffe4e6 !important;
+  color: #be123c !important;
+  border-color: #fda4af !important;
+}
+
+/* Preserve Round Radio Selector & Quadrat Overlay Handles */
+#qDrawer #qList button[title^="Select "] {
+  padding: 0 !important;
+  border-radius: 9999px !important;
+}
+.q-box button {
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* Full Workspace Modern Light Theme */
+body {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Top Header & Main Workspace Panels */
+header, main > section, #leftSection, #rightSection {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+header h1, #qTitle, h2, h3 {
+  color: #0f172a !important;
+}
+
+/* Muted Labels & Section Headers */
+.text-slate-400, .text-slate-300, .text-slate-500, label, span {
+  color: #334155;
+}
+#covBadge {
+  color: #059669 !important;
+}
+
+/* Image Viewports & Frames */
+#mapViewport, .cmp-box, .side-viewport, .side-card {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+}
+.side-card > div:last-child {
+  background: #ffffff !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+#sDateA, #bA {
+  color: #059669 !important;
+}
+#sDateB, #bB {
+  color: #0284c7 !important;
+}
+#bA, #bB {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+}
+
+/* Highlighted Active Quadrat Banner on Right Panel */
+#panel > div:first-child {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+  border: 1px solid #6ee7b7 !important;
+  border-radius: 10px !important;
+}
+#panel > div:first-child span:first-child {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+#qTitle {
+  color: #065f46 !important;
+}
+
+/* Dropdowns, Textareas & Inputs */
+select, input:not([type="file"]), textarea {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+select:focus, input:focus, textarea:focus {
+  outline: none !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Notes Cards & Saved Photos List Rows */
+#mA, #mB {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+#panel .bg-slate-800\/50, #qPhotoList > div {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  color: #0f172a !important;
+}
+#qPhotoList .text-emerald-400 {
+  color: #059669 !important;
+}
+#qPhotoList .text-slate-300 {
+  color: #1e293b !important;
+}
+#qPhotoList .text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Date Pills Bar */
+#pills > span {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9999px !important;
+}
+#pills > span > button:first-child {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0f172a !important;
+}
+#pills > span > button:last-child {
+  background: transparent !important;
+  border: none !important;
+  border-left: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+  color: #e11d48 !important;
+}
+
+/* Unified Panel Collapse / Show Toggle Buttons (Identical Style, Color & Location) */
+.panel-toggle-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+  transition: all 0.15s ease !important;
+}
+.panel-toggle-btn:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
+  border-color: #94a3b8 !important;
+}
+.panel-toggle-btn.is-collapsed {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  border-color: #64748b !important;
+  color: #0f172a !important;
+}
+
+/* Equal-Width Aligned & Expandable Single-Line Notes */
+#notesGrid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#notesGrid > div {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+textarea.note-expandable {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  height: 32px;
+  min-height: 32px;
+  line-height: 1.35 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  resize: vertical !important;
+  transition: height 0.15s ease;
+}
+textarea.note-expandable:focus {
+  white-space: pre-wrap !important;
+  overflow-y: auto !important;
+}
+
+/* Equal-Width Aligned Left & Right Comparison + Notes Columns */
+#cmpColumnsGrid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#cmpColumnsGrid > div {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+}
+#cmpColumnsGrid select {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Matching Sleek Clickable Dropdowns for Survey Date & Active Quadrat */
+select.sleek-drop {
+  appearance: auto !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+select.sleek-drop:hover {
+  border-color: #10b981 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
+}
+select.sleek-drop-emerald {
+  color: #065f46 !important;
+  border-color: #6ee7b7 !important;
+  font-size: 13px !important;
+}
+
+/* Compact Single-Line Active Quadrat & Zoom Toolbar */
+#activeBanner {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+  border: 1px solid #6ee7b7 !important;
+  border-radius: 10px !important;
+}
+#activeBanner > div {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+#activeBanner button {
+  width: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+#activeBanner #zOutBtn, #activeBanner #zResetBtn, #activeBanner #zInBtn {
+  padding: 4px 6px !important;
+}
+
+/* Plant Assignment Modal & Collapsible Drawer Styling */
+#plantModal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem !important;
+}
+#plantModal.hidden {
+  display: none !important;
+}
+#plantModal > div {
+  width: 380px !important;
+  max-width: 94vw !important;
+  background-color: Canvas !important;
+  color: CanvasText !important;
+  border: 1px solid ButtonBorder !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  max-height: 88vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#plantModal input[type="checkbox"] {
+  width: 15px !important;
+  height: 15px !important;
+  accent-color: #059669 !important;
+  cursor: pointer !important;
+}
+#savePlantBtn, #assignPlantsBtn {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+#plantDrawer summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+#plantDrawer summary::-webkit-details-marker, #plantDrawer summary::marker {
+  display: none !important;
+}
+
+
+/* Clean Formatted Table inside Assign Plants Modal */
+#plantModal > div {
+  width: 480px !important;
+  max-width: 95vw !important;
+}
+#plantTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+#plantTable thead th {
+  position: sticky;
+  top: 0;
+  background-color: Canvas;
+  border-bottom: 2px solid ButtonBorder;
+  padding: 7px 10px;
+  text-align: left;
+  font-weight: 700;
+  z-index: 1;
+}
+#plantTable tbody tr {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  cursor: pointer;
+}
+#plantTable tbody tr:nth-child(even) {
+  background-color: rgba(148, 163, 184, 0.08);
+}
+#plantTable tbody tr:hover {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+#plantTable td {
+  padding: 6px 10px;
+  vertical-align: middle;
+}
+
+/* Make Assigned Plants list scrollable inside the collapsible drawer */
+#assignedPlantsList {
+  max-height: 220px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding-right: 4px !important;
+}
+
+/* Make the plant table inside the Assign Plants popup window scrollable */
+#plantModal > div {
+  max-height: 85vh !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#plantCheckList {
+  flex: 1 1 auto !important;
+  min-height: 150px !important;
+  max-height: 52vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: block !important;
+}
+
+/* Ensure Left Panel Site Plan Displays Completely Without Clipping */
+#leftSection {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#mapViewport {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  display: block !important;
+}
+
+#stage {
+  position: relative !important;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+}
+
+#planImg {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+/* Guaranteed Full-Height Site Plan Rendering */
+main:not(.left-collapsed):not(.right-collapsed) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  align-items: start !important;
+}
+
+#leftSection {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+  height: auto !important;
+}
+
+#mapViewport {
+  width: 100% !important;
+  min-height: 200px !important;
+  height: auto !important;
+  overflow: auto !important;
+  display: block !important;
+}
+
+#stage {
+  position: relative !important;
+  display: inline-block !important;
+  width: 100%;
+  min-width: 100% !important;
+  height: auto !important;
+  line-height: 0 !important;
+}
+
+#planImg {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 180px !important;
+  max-height: none !important;
+}
+
+#qLayer {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Restore Landscape Plan Image Visibility & Aspect Ratio */
+#stage {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  min-height: 220px !important;
+  background: #e2e8f0 !important;
+  border-radius: 8px !important;
+  overflow: visible !important;
+}
+#planImg {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 220px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#projectBar {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* Sleek Modern Styling for Assigned Plants Collapsible Drawer */
+#plantDrawer summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.18s ease !important;
+}
+#plantDrawer summary:hover {
+  border-color: #10b981 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%) !important;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.14) !important;
+}
+#plantDrawer summary::-webkit-details-marker,
+#plantDrawer summary::marker {
+  display: none !important;
+  content: "" !important;
+}
+#plantDrawer .pd-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+}
+#plantDrawer .pd-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 9999px !important;
+  background: #10b981 !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.65) !important;
+  flex-shrink: 0 !important;
+}
+#plantDrawerTitle {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#plantDrawer .pd-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+#plantCountBadge {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 9px !important;
+  border-radius: 9999px !important;
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border: 1px solid #86efac !important;
+}
+#plantDrawer .pd-chevron {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  font-size: 12px !important;
+  transition: transform 0.2s ease, background 0.15s ease !important;
+}
+#plantDrawer[open] .pd-chevron {
+  transform: rotate(180deg) !important;
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+}
+#plantDrawer .pd-body {
+  margin-top: 8px !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Clean Formatted Table inside Assigned Plants Collapsible Drawer */
+#plantDrawer .pd-body {
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+}
+#assignedPlantsList {
+  padding: 0 !important;
+  gap: 0 !important;
+  max-height: 230px !important;
+  overflow-y: auto !important;
+}
+.assigned-plant-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 12px !important;
+  color: #0f172a !important;
+}
+.assigned-plant-table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  padding: 7px 10px !important;
+  text-align: left !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  z-index: 1 !important;
+}
+.assigned-plant-table tbody tr {
+  border-bottom: 1px solid #e2e8f0 !important;
+  transition: background 0.12s ease !important;
+}
+.assigned-plant-table tbody tr:last-child {
+  border-bottom: none !important;
+}
+.assigned-plant-table tbody tr:nth-child(even) {
+  background: #f8fafc !important;
+}
+.assigned-plant-table tbody tr:hover {
+  background: #ecfdf5 !important;
+}
+.assigned-plant-table td {
+  padding: 6px 10px !important;
+  vertical-align: middle !important;
+}
+.assigned-plant-table .ap-id {
+  font-weight: 700 !important;
+  color: #059669 !important;
+  white-space: nowrap !important;
+}
+.assigned-plant-table .ap-desc {
+  color: #1e293b !important;
+  line-height: 1.35 !important;
+}
+.assigned-plant-table .ap-rm-btn {
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #94a3b8 !important;
+}
+.assigned-plant-table .ap-rm-btn:hover {
+  background: #ffe4e6 !important;
+  border-color: #fda4af !important;
+  color: #be123c !important;
+}
+
+/* Allow manual text selection inside Assigned Plants table & style Copy button */
+.assigned-plant-table, .assigned-plant-table td, .assigned-plant-table th {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+#copyPlantsBtn {
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  border-radius: 6px !important;
+}
+
+/* Dedicated Phone Mode: Compact Site Plan Shown on Top + Full-Width Expanded Inspector Below */
+body.phone-mode main,
+body.phone-mode main.left-collapsed,
+body.phone-mode main.right-collapsed {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 8px !important;
+}
+
+body.phone-mode #leftSection,
+body.phone-mode #rightSection {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.phone-mode #mapViewport {
+  max-height: 34vh !important;
+  min-height: 150px !important;
+  overflow: auto !important;
+}
+
+body.phone-mode #planImg {
+  min-height: 140px !important;
+}
+
+body.phone-mode #rightSection #panel {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+body.phone-mode .cmp-box {
+  height: 240px !important;
+}
+
+body.phone-mode #cmpColumnsGrid,
+body.phone-mode #vSide {
+  grid-template-columns: 1fr !important;
+}
+
+#phoneModeBtn.is-active {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 640px) {
+  main {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #leftSection, #rightSection {
+    display: flex !important;
+    width: 100% !important;
+  }
+  #mapViewport {
+    max-height: 34vh !important;
+    overflow: auto !important;
+  }
+  #cmpColumnsGrid, #vSide {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Phone Mode: Map Shown on Top + Right Panel Hidden by Default & Expandable Downwards */
+#phoneInspectorBar {
+  display: none !important;
+}
+
+body.phone-mode #phoneInspectorBar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 11px 15px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%) !important;
+  border: 1.5px solid #10b981 !important;
+  color: #065f46 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.14) !important;
+}
+
+body.phone-mode #mapViewport {
+  max-height: 56vh !important;
+  min-height: 200px !important;
+}
+
+body.phone-mode.phone-inspector-hidden #rightSection {
+  display: none !important;
+}
+
+body.phone-mode:not(.phone-inspector-hidden) #rightSection {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+@media (max-width: 640px) {
+  #phoneInspectorBar {
+    display: flex !important;
+  }
+}
+
+/* Scope Full-Width Frames Strictly to Phone Mode & Small Mobile Screens Only */
+body.phone-mode {
+  padding: 6px !important;
+  margin: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+body.phone-mode header,
+body.phone-mode main {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.phone-mode main {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  padding: 8px 0 !important;
+}
+
+body.phone-mode #leftSection,
+body.phone-mode #rightSection,
+body.phone-mode #phoneInspectorBar {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 6px !important;
+    margin: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+  header, main, #leftSection, #rightSection, #phoneInspectorBar {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+}
+
+/* Ultimate Mobile Edge-to-Edge Override (Android / iOS / Small Screens) */
+@media screen and (max-width: 900px) {
+  html {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  html > body {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+  }
+  html > body > header,
+  html > body > main,
+  html > body > main > section,
+  html > body > main > #leftSection,
+  html > body > main > #rightSection,
+  html > body > main > #phoneInspectorBar {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html > body > main > #rightSection {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  body.phone-mode.phone-inspector-hidden > main > #rightSection {
+    display: none !important;
+  }
+  html > body > main > #phoneInspectorBar {
+    display: flex !important;
+  }
+}
+
+/* Prevent Header / Toolbar Overflow on Android Phones (Desktop Unchanged) */
+@media screen and (max-width: 900px) {
+  html > body > header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  html > body > header > div,
+  html > body > header > button,
+  html > body > header > label,
+  #projectBar {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+  #projectSelect, #planDateDrop, #qSelectDrop {
+    max-width: 100% !important;
+  }
+  #leftSection > div:first-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+}
+
+/* Fix 2-Column Grid Squeeze on Phones: Stack Map on Top & Expand Bar Full-Width Below */
+body.phone-mode main,
+body.phone-mode main:not(.left-collapsed):not(.right-collapsed) {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: 1fr !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+
+@media screen and (max-width: 900px) {
+  main,
+  main:not(.left-collapsed):not(.right-collapsed),
+  html > body > main {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+}
+
+/* Prevent Android browser scroll hijack on comparison slider & handle */
+#sBox, #ovBox, #hdl, #sBox img {
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Compact Plant Selection Table inside Assign Plants Modal */
+#plantTable {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+#plantTable thead th {
+  padding: 4px 6px !important;
+  font-size: 10px !important;
+}
+#plantTable tbody tr {
+  height: 24px !important;
+}
+#plantTable td {
+  padding: 2px 6px !important;
+  vertical-align: middle !important;
+}
+#plantTable input[type="checkbox"] {
+  width: 13px !important;
+  height: 13px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+#plantCheckList {
+  padding: 0 !important;
+}
+
+/* Compact Wrapped Plant # Column + Clean Description Spacing */
+#plantTable {
+  table-layout: auto !important;
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+#plantTable th:nth-child(1),
+#plantTable td:nth-child(1) {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  white-space: nowrap !important;
+  padding: 3px 4px !important;
+  text-align: center !important;
+}
+#plantTable th:nth-child(2),
+#plantTable td:nth-child(2) {
+  width: 72px !important;
+  min-width: 60px !important;
+  max-width: 85px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.2 !important;
+  padding: 3px 6px 3px 4px !important;
+}
+#plantTable th:nth-child(3),
+#plantTable td:nth-child(3) {
+  width: auto !important;
+  padding: 3px 8px 3px 6px !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.25 !important;
+}
+
+/* Restore Quadrat Rectangle Boxes, Borders & Colors on the Map */
+#stage {
+  position: relative !important;
+  display: inline-block !important;
+  width: 100%;
+  line-height: 0 !important;
+}
+
+#qLayer {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+
+.q-box {
+  position: absolute !important;
+  border: 2px solid #10b981 !important;
+  background: rgba(16, 185, 129, 0.28) !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+  user-select: none !important;
+  transform-origin: center center !important;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease !important;
+}
+
+.q-box.miss {
+  border-color: #f43f5e !important;
+  background: rgba(244, 63, 94, 0.24) !important;
+}
+
+.q-box.sel {
+  border-width: 3px !important;
+  border-color: #f59e0b !important;
+  background: rgba(245, 158, 11, 0.34) !important;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  z-index: 20 !important;
+}
+
+.q-box .grip {
+  position: absolute !important;
+  right: -7px !important;
+  bottom: -7px !important;
+  width: 14px !important;
+  height: 14px !important;
+  background: #f59e0b !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 3px !important;
+  cursor: nwse-resize !important;
+  z-index: 25 !important;
+}
+
+.q-box .rot-handle {
+  position: absolute !important;
+  top: -26px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 9999px !important;
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  font-size: 11px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: grab !important;
+  z-index: 25 !important;
+}
+
+.q-box button {
+  position: absolute !important;
+  top: -8px !important;
+  right: -8px !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 9999px !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 25 !important;
+}
+
+/* Keep Remove, Cancel, and Save on a Single Horizontal Line in Edit Quadrat Modal */
+#eqFooterRow {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+#eqFooterRow > div {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#eqFooterRow button {
+  width: auto !important;
+  white-space: nowrap !important;
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+}
+
+/* Keep Quadrat Name, Edit Icon, and "✓ Photo added" Badge on One Single Row */
+#qList > div {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+}
+#qList > div > div:first-child {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+#qList > div > div:first-child > button:first-child {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#qList > div > span,
+#qList > div > button:last-child {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Ensure #planImg renders at full natural height over HTTPS */
+#stage {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+}
+#planImg {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Sleek Unified Styling for Added Quadrats Collapsible Drawer */
+#qDrawer summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.18s ease !important;
+}
+#qDrawer summary:hover {
+  border-color: #10b981 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%) !important;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.14) !important;
+}
+#qDrawer summary::-webkit-details-marker,
+#qDrawer summary::marker {
+  display: none !important;
+  content: "" !important;
+}
+#qDrawer .qd-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+}
+#qDrawer .qd-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 9999px !important;
+  background: #10b981 !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.65) !important;
+  flex-shrink: 0 !important;
+}
+#qDrawerTitle {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  white-space: nowrap !important;
+}
+#qDrawer .qd-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+#qCountBadge {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 9px !important;
+  border-radius: 9999px !important;
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border: 1px solid #86efac !important;
+}
+#qDrawer .qd-chevron {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  font-size: 12px !important;
+  transition: transform 0.2s ease, background 0.15s ease !important;
+}
+#qDrawer[open] .qd-chevron {
+  transform: rotate(180deg) !important;
+  background: #d1fae5 !important;
+  color: #065f46 !important;
+}
+#qDrawer .qd-body {
+  margin-top: 8px !important;
+  padding: 10px !important;
+  border-radius: 12px !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Compact Styling for Edit Photo / Add Photo Modals (#editPhotoModal & #pModal) */
+#editPhotoModal > div,
+#pModal > div {
+  width: 340px !important;
+  max-width: 92vw !important;
+  padding: 14px 16px !important;
+  border-radius: 12px !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  font-size: 12px !important;
+}
+
+#editPhotoModal h3,
+#pModal h3 {
+  font-size: 14px !important;
+  margin: 0 !important;
+}
+
+#editPhotoModal input,
+#editPhotoModal textarea,
+#pModal input,
+#pModal textarea {
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+}
+
+#editPhotoModal textarea,
+#pModal textarea {
+  rows: 2 !important;
+  min-height: 54px !important;
+  max-height: 90px !important;
+}
+
+#editPhotoModal button,
+#pModal button {
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+}
+
+/* Compact Styling for Edit Photo / Add Photo Modals (#editPhotoModal & #pModal) */
+#editPhotoModal > div,
+#pModal > div {
+  width: 340px !important;
+  max-width: 92vw !important;
+  padding: 14px 16px !important;
+  border-radius: 12px !important;
+  max-height: 85vh !important;
+  overflow-y: auto !important;
+  font-size: 12px !important;
+}
+
+#editPhotoModal h3,
+#pModal h3 {
+  font-size: 14px !important;
+  margin: 0 !important;
+}
+
+#editPhotoModal input,
+#editPhotoModal textarea,
+#pModal input,
+#pModal textarea {
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+}
+
+#editPhotoModal textarea,
+#pModal textarea {
+  rows: 2 !important;
+  min-height: 54px !important;
+  max-height: 90px !important;
+}
+
+#editPhotoModal button,
+#pModal button {
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+}
+
+/* Ensure Side-by-Side Images Can Be Dragged Smoothly Without Browser Ghost-Image Hijack */
+#sBoxL, #sBoxR {
+  cursor: grab !important;
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+#sBoxL:active, #sBoxR:active {
+  cursor: grabbing !important;
+}
+#sImgA, #sImgB {
+  pointer-events: auto !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+/* Uniform Button Height Across Overlay Slider, Side-by-Side & Pop-Out Toolbars */
+#tabSlide, #tabSide, #popOutBtn, #syncZoomBtn,
+#zOutBtn, #zResetBtn, #zInBtn,
+#zOutL, #zResL, #zInL, #dynRotL,
+#zOutR, #zResR, #zInR, #dynRotR,
+#dynRotSlideA, #dynRotSlideB {
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep Quadrats Visible During Move/Rotate & Show Exact Center Crosshair */
+#stage, #qLayer {
+  overflow: visible !important;
+}
+
+.q-box {
+  opacity: 1 !important;
+  visibility: visible !important;
+  will-change: transform, left, top, width, height;
+}
+
+.q-box.is-transforming {
+  opacity: 1 !important;
+  visibility: visible !important;
+  border: 2.5px dashed #fbbf24 !important;
+  background: rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.65), 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+  z-index: 50 !important;
+}
+
+.q-center-mark {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 14px !important;
+  height: 14px !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: none !important;
+  z-index: 30 !important;
+}
+
+/* Horizontal crosshair line */
+.q-center-mark::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 2px !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 2px #000000 !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Vertical crosshair line */
+.q-center-mark::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 0 !important;
+  width: 2px !important;
+  height: 100% !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 2px #000000 !important;
+  transform: translateX(-50%) !important;
+}
+
+.q-box.is-transforming .q-center-mark {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 9999px !important;
+  background: rgba(245, 158, 11, 0.85) !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Floating Side Label (Name Only) Beside Each Quadrat Rectangle */
+.q-side-label {
+  position: absolute !important;
+  left: calc(100% + 5px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 4px !important;
+  padding: 2px 5px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  z-index: 30 !important;
+}
+
+.q-box.sel .q-side-label {
+  background: #b45309 !important;
+  border-color: #fde68a !important;
+  color: #ffffff !important;
+}
+
+.q-box.miss .q-side-label {
+  border-color: rgba(251, 113, 133, 0.7) !important;
+}
+
+/* Render Clean Empty Frame When a Quadrat Has No Picture for the Selected Date */
+img.is-empty-frame,
+#imgA:not([src]), #imgA[src=""],
+#imgB:not([src]), #imgB[src=""],
+#sImgA:not([src]), #sImgA[src=""],
+#sImgB:not([src]), #sImgB[src=""] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.empty-photo-box {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border: 1.5px dashed #cbd5e1 !important;
+}
+
+/* Clean Clipping & Balanced Left/Right Layers for Overlay Slider (#sBox & #ovBox) */
+#sBox {
+  position: relative !important;
+  width: 100% !important;
+  height: 420px !important;
+  overflow: hidden !important;
+  background: #f1f5f9 !important;
+  cursor: grab !important;
+  touch-action: none !important;
+}
+#sBox:active {
+  cursor: grabbing !important;
+}
+
+#ovBox {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  z-index: 5 !important;
+  background: #f1f5f9 !important;
+}
+
+#imgB {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  transform-origin: center center !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+#imgA {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  transform-origin: center center !important;
+  pointer-events: none !important;
+}
+
+/* Crisp 2-Column Layout & Clean Light Viewport for Side-by-Side (#vSide) */
+#vSide:not(.hidden) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+#vSide .side-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+#vSide .side-viewport {
+  position: relative !important;
+  width: 100% !important;
+  height: 360px !important;
+  background: #f1f5f9 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: grab !important;
+  touch-action: none !important;
+}
+
+#vSide .side-viewport:active {
+  cursor: grabbing !important;
+}
+
+#sImgA, #sImgB {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  transform-origin: center center !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}

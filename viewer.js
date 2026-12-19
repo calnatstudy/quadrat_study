@@ -2711,3 +2711,74 @@ App.syncAddPhotoBanner = function () {
     }
   });
 })();
+
+// Strict Upload Guardrails: Max File Size (15 MB), 1 Photo per Quadrat/Date, Max 30 Photos per Survey Date
+(function enforcePhotoLimitsAndSizeCheck() {
+  const MAX_RAW_MB = 15;
+  const MAX_PHOTOS_PER_SURVEY = 30;
+
+  function getActiveRecordsMap() {
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+    return (activeProj && activeProj.records) || App.records || {};
+  }
+
+  function countPhotosForSurveyDate(dateStr) {
+    if (!dateStr) return 0;
+    const recMap = getActiveRecordsMap();
+    let total = 0;
+    Object.values(recMap).forEach(list => {
+      if (Array.isArray(list)) {
+        total += list.filter(r => r && r.date === dateStr).length;
+      }
+    });
+    return total;
+  }
+
+  function quadratHasPhotoOnDate(qId, dateStr) {
+    if (!qId || !dateStr) return false;
+    const recMap = getActiveRecordsMap();
+    const list = recMap[qId] || [];
+    return list.some(r => r && r.date === dateStr);
+  }
+
+  // 1. File size check on #pFile (Add Photo) and #planFile (Load Plan)
+  ["pFile", "planFile"].forEach(inputId => {
+    const inp = $(inputId);
+    if (!inp) return;
+    inp.addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const sizeMb = file.size / (1024 * 1024);
+      if (sizeMb > MAX_RAW_MB) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        inp.value = "";
+        alert(`File "${file.name}" is ${sizeMb.toFixed(1)} MB, which exceeds the ${MAX_RAW_MB} MB limit. Please choose a smaller image.`);
+      }
+    }, true);
+  });
+
+  // 2. Enforce "1 photo per quadrat per survey date" & "Max 30 photos per survey date" before saving a new photo (#pSaveBtn)
+  const pSaveBtn = $("pSaveBtn");
+  if (pSaveBtn) {
+    pSaveBtn.addEventListener("click", e => {
+      const qId = App.selId;
+      const dateVal = ($("pDate") && $("pDate").value) ? $("pDate").value : ($("gDate") ? $("gDate").value : "");
+      if (!qId || !dateVal || dateVal === "No dates") return;
+
+      if (quadratHasPhotoOnDate(qId, dateVal)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert(`Quadrat ${qId} already has 1 photo for survey date ${dateVal} (limit: 1 photo per quadrat per survey). Use Edit on the existing photo to replace it.`);
+        return;
+      }
+
+      const surveyCount = countPhotosForSurveyDate(dateVal);
+      if (surveyCount >= MAX_PHOTOS_PER_SURVEY) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert(`Survey date ${dateVal} already has ${surveyCount} photos (maximum allowed: ${MAX_PHOTOS_PER_SURVEY} photos per survey).`);
+      }
+    }, true);
+  }
+})();

@@ -32,6 +32,12 @@ export default {
         }
         try {
           const text = await request.text();
+          if (text.length > 2 * 1024 * 1024) {
+            return new Response(JSON.stringify({ error: "Payload exceeds 2 MB KV limit" }), {
+              status: 413,
+              headers: { "Content-Type": "application/json" }
+            });
+          }
           const prefix = "window.PROJECT_DATA = ";
           let jsonStr = text.trim();
           if (jsonStr.startsWith(prefix)) {

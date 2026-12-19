@@ -1,0 +1,9 @@
+.git
+.git/**
+.gitignore
+.assetsignore
+wrangler.toml
+worker.js
+server.py
+Dockerfile
+README.md

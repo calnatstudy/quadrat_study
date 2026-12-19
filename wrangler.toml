@@ -1,0 +1,11 @@
+name = "quadrat-study"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "QUADRAT_KV"
+id = "9f2acd4e4be54b15a096d9dac9914247"

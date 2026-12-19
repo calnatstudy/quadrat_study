@@ -205,3 +205,58 @@ bindDragAndWheel("boxL", "left");
 bindDragAndWheel("boxR", "right");
 
 populateDates(params.get("dA") || params.get("a") || "", params.get("dB") || params.get("b") || "");
+
+// Sync Pop-Out Window with Cloudflare KV (/api/data) and Display Survey Date Headers Above Frames
+(function syncPopOutWithCloudKV() {
+  async function loadLatestDataFromKV() {
+    try {
+      const res = await fetch("/api/data?t=" + Date.now());
+      if (!res.ok) return;
+      const kvData = await res.json();
+      if (!kvData || kvData.empty) return;
+
+      window.PROJECT_DATA = kvData;
+      const proj = (Array.isArray(kvData.projects) && kvData.projects.length)
+        ? (kvData.projects.find(p => p.id === kvData.activeProjectId) || kvData.projects[0])
+        : kvData;
+
+      Object.assign(mergedRecords, proj.records || {}, kvData.records || {});
+      Object.assign(mergedFolders, proj.dateFolders || {}, kvData.dateFolders || {});
+
+      const freshQuadrats = (proj.quadrats && proj.quadrats.length) ? proj.quadrats : (kvData.quadrats || []);
+      if (freshQuadrats.length && $("qSwitch")) {
+        const prevQ = $("qSwitch").value || params.get("q") || "";
+        $("qSwitch").innerHTML = "";
+        freshQuadrats.forEach(q => {
+          const lbl = (q.label && q.label !== q.id) ? `${q.id} (${q.label})` : q.id;
+          $("qSwitch").add(new Option(lbl, q.id));
+        });
+        if (prevQ && freshQuadrats.some(q => q.id === prevQ)) {
+          $("qSwitch").value = prevQ;
+        }
+      }
+
+      populateDates($("selA")?.value, $("selB")?.value);
+    } catch (e) {
+      // Falls back to static data.js if KV is empty or offline
+    }
+  }
+
+  // Ensure both top card headers clearly label the Survey Date above each image
+  if ($("sDateA") && !$("sDateA").dataset.labeled) {
+    $("sDateA").dataset.labeled = "1";
+    const lblA = document.createElement("span");
+    lblA.textContent = "📅 Survey Date (Left): ";
+    lblA.style.color = "#059669";
+    $("sDateA").parentElement.insertBefore(lblA, $("sDateA"));
+  }
+  if ($("sDateB") && !$("sDateB").dataset.labeled) {
+    $("sDateB").dataset.labeled = "1";
+    const lblB = document.createElement("span");
+    lblB.textContent = "📅 Survey Date (Right): ";
+    lblB.style.color = "#0284c7";
+    $("sDateB").parentElement.insertBefore(lblB, $("sDateB"));
+  }
+
+  loadLatestDataFromKV();
+})();

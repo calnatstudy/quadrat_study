@@ -2714,7 +2714,7 @@ App.syncAddPhotoBanner = function () {
 
 // Strict Upload Guardrails: Max File Size (15 MB), 1 Photo per Quadrat/Date, Max 30 Photos per Survey Date
 (function enforcePhotoLimitsAndSizeCheck() {
-  const MAX_RAW_MB = 15;
+  const MAX_RAW_MB = 2;
   const MAX_PHOTOS_PER_SURVEY = 30;
 
   function getActiveRecordsMap() {

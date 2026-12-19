@@ -2782,3 +2782,74 @@ App.syncAddPhotoBanner = function () {
     }, true);
   }
 })();
+
+// Live Photo Counter Badge ("X / 30 photos") Next to Survey Date Selector (#gDate)
+(function initSurveyPhotoCounterBadge() {
+  const MAX_PHOTOS_PER_SURVEY = 30;
+  const gDate = $("gDate");
+  if (!gDate) return;
+
+  let badge = $("surveyPhotoCountBadge");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.id = "surveyPhotoCountBadge";
+    badge.title = "Number of photos recorded for the active survey date (max 30)";
+    badge.style.cssText = "display:inline-flex;align-items:center;height:24px;padding:0 8px;margin-left:6px;border-radius:9999px;font-size:11px;font-weight:700;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;white-space:nowrap;";
+    gDate.insertAdjacentElement("afterend", badge);
+  }
+
+  function getActiveRecordsMap() {
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+    return (activeProj && activeProj.records) || App.records || {};
+  }
+
+  App.updateSurveyPhotoCounter = function () {
+    const dateVal = gDate.value;
+    if (!dateVal || dateVal === "No dates") {
+      badge.textContent = `0 / ${MAX_PHOTOS_PER_SURVEY} photos`;
+      badge.style.background = "#f1f5f9";
+      badge.style.color = "#475569";
+      badge.style.borderColor = "#cbd5e1";
+      return;
+    }
+
+    const recMap = getActiveRecordsMap();
+    let count = 0;
+    Object.values(recMap).forEach(list => {
+      if (Array.isArray(list)) {
+        count += list.filter(r => r && r.date === dateVal).length;
+      }
+    });
+
+    badge.textContent = `${count} / ${MAX_PHOTOS_PER_SURVEY} photos`;
+    if (count >= MAX_PHOTOS_PER_SURVEY) {
+      badge.style.background = "#fff1f2";
+      badge.style.color = "#be123c";
+      badge.style.borderColor = "#fda4af";
+    } else if (count >= 25) {
+      badge.style.background = "#fefce8";
+      badge.style.color = "#a16207";
+      badge.style.borderColor = "#fde047";
+    } else {
+      badge.style.background = "#ecfdf5";
+      badge.style.color = "#065f46";
+      badge.style.borderColor = "#6ee7b7";
+    }
+  };
+
+  gDate.addEventListener("change", () => setTimeout(App.updateSurveyPhotoCounter, 10));
+
+  // Refresh badge automatically whenever grid, dates, or photo records change
+  ["syncDates", "renderGrid", "pickQ", "deletePhoto", "silentSaveProjects"].forEach(fnName => {
+    const orig = App[fnName];
+    if (typeof orig === "function") {
+      App[fnName] = function () {
+        const res = orig.apply(this, arguments);
+        App.updateSurveyPhotoCounter();
+        return res;
+      };
+    }
+  });
+
+  App.updateSurveyPhotoCounter();
+})();

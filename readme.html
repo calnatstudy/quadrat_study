@@ -189,7 +189,8 @@
 
     async function loadReadme() {
       try {
-        const res = await fetch("README.md?t=" + Date.now());
+        let res = await fetch("/api/readme?t=" + Date.now());
+        if (!res.ok) res = await fetch("README.md?t=" + Date.now());
         rawMd = res.ok ? await res.text() : "# Documentation\n\nClick **Edit README** to add links and notes.";
       } catch (e) {
         rawMd = "# Documentation\n\nUnable to load README.md.";
@@ -220,11 +221,21 @@
       const statusEl = document.getElementById("statusMsg");
       statusEl.textContent = "Saving...";
       try {
-        const res = await fetch("/save-readme", {
-          method: "POST",
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-          body: updated
-        });
+        const headers = { "Content-Type": "text/plain; charset=utf-8" };
+        const tok = localStorage.getItem("quadrat_save_token") || "";
+        if (tok) headers["X-Save-Token"] = tok;
+        let res = await fetch("/api/readme", { method: "POST", headers, body: updated });
+        if (res.status === 401) {
+          const entered = prompt("Enter Save Password (SAVE_TOKEN) to save README:");
+          if (entered) {
+            localStorage.setItem("quadrat_save_token", entered);
+            headers["X-Save-Token"] = entered;
+            res = await fetch("/api/readme", { method: "POST", headers, body: updated });
+          }
+        }
+        if (res.status === 404 || res.status === 405) {
+          res = await fetch("/save-readme", { method: "POST", headers, body: updated });
+        }
         if (!res.ok) throw new Error("Server returned " + res.status);
         rawMd = updated;
         renderMarkdown(rawMd);

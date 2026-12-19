@@ -480,3 +480,89 @@ if ($("saveEqBtn")) {
   });
   App.dateFolders = Object.assign({}, pdDateFolders, App.dateFolders || {});
 })();
+
+// Cloudflare KV Database Integration (/api/data) — Automatic Cloud Load & Save
+(function initCloudflareKVSync() {
+  async function loadFromCloudKV() {
+    try {
+      const res = await fetch("/api/data?t=" + Date.now());
+      if (!res.ok) return; // Falls back to static data.js if KV is not populated yet
+      const kvData = await res.json();
+      if (!kvData || kvData.empty) return;
+
+      window.PROJECT_DATA = kvData;
+      if (Array.isArray(kvData.projects) && kvData.projects.length) {
+        App.projects = kvData.projects;
+        App.activeProjectId = kvData.activeProjectId || kvData.projects[0].id;
+        if (typeof App.switchProject === "function") {
+          App.switchProject(App.activeProjectId);
+        }
+      }
+      if (typeof App.renderGrid === "function") App.renderGrid();
+      if (App.selId && typeof App.pickQ === "function") App.pickQ(App.selId);
+    } catch (e) {
+      // Static data.js remains active offline or before KV binding is added
+    }
+  }
+
+  async function saveToCloudKV(payloadObj, interactive = false) {
+    const headers = { "Content-Type": "application/json" };
+    const savedToken = localStorage.getItem("quadrat_save_token") || "";
+    if (savedToken) headers["X-Save-Token"] = savedToken;
+
+    let res = await fetch("/api/data", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payloadObj)
+    });
+
+    if (res.status === 401) {
+      const entered = prompt("Enter Save Password (SAVE_TOKEN) to save changes to Cloudflare KV:");
+      if (!entered) return false;
+      localStorage.setItem("quadrat_save_token", entered);
+      headers["X-Save-Token"] = entered;
+      res = await fetch("/api/data", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payloadObj)
+      });
+    }
+
+    if (res.ok) {
+      if (interactive && $("saveStatus")) {
+        $("saveStatus").textContent = "✓ Saved to Cloudflare KV";
+      }
+      return true;
+    }
+    return false;
+  }
+
+  // Wrap App.silentSaveProjects so every automatic save writes straight to Cloudflare KV (falling back to local /save)
+  const prevSilentSave = App.silentSaveProjects;
+  App.silentSaveProjects = async function () {
+    if (typeof App.syncActiveProjectToGlobal === "function") {
+      App.syncActiveProjectToGlobal();
+    }
+    const payload = window.PROJECT_DATA || {};
+    const ok = await saveToCloudKV(payload, false);
+    if (!ok && typeof prevSilentSave === "function") {
+      return prevSilentSave.apply(this, arguments);
+    }
+  };
+
+  // Also wire manual Save Project button (#saveBtn) to save directly to Cloudflare KV without downloading a file
+  if ($("saveBtn")) {
+    const origSaveClick = $("saveBtn").onclick;
+    $("saveBtn").onclick = async e => {
+      if (typeof App.syncActiveProjectToGlobal === "function") {
+        App.syncActiveProjectToGlobal();
+      }
+      const ok = await saveToCloudKV(window.PROJECT_DATA || {}, true);
+      if (!ok && typeof origSaveClick === "function") {
+        origSaveClick(e);
+      }
+    };
+  }
+
+  loadFromCloudKV();
+})();

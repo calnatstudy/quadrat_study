@@ -2853,3 +2853,140 @@ App.syncAddPhotoBanner = function () {
 
   App.updateSurveyPhotoCounter();
 })();
+
+// Shared Google Drive Photo Link Normalizer & Folder Importer (Max 30 Photos / 1 per Quadrat)
+(function initGoogleDrivePhotoSupport() {
+  function extractDriveId(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return "";
+    const s = rawUrl.trim();
+    const m1 = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,80})/);
+    if (m1) return m1[1];
+    const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,80})/);
+    if (m2) return m2[1];
+    const m3 = s.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]{15,80})/);
+    if (m3) return m3[1];
+    if (/^[a-zA-Z0-9_-]{25,60}$/.test(s) && !s.includes(".")) return s;
+    return "";
+  }
+
+  function extractDriveFolderId(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return "";
+    const s = rawUrl.trim();
+    const m1 = s.match(/\/folders\/([a-zA-Z0-9_-]{15,80})/);
+    if (m1) return m1[1];
+    const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{15,80})/);
+    if (m2) return m2[1];
+    if (/^[a-zA-Z0-9_-]{20,80}$/.test(s)) return s;
+    return "";
+  }
+
+  function toDirectDriveImgUrl(raw) {
+    const id = extractDriveId(raw);
+    return id ? `https://googleusercontent.com{id}=w1600` : raw;
+  }
+
+  // Normalize any Google Drive share link pasted into #pLink (Add Photo) or #editPLink (Edit Photo)
+  ["pSaveBtn", "editPSaveBtn"].forEach(btnId => {
+    const btn = $(btnId);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const inp = btnId === "pSaveBtn" ? $("pLink") : $("editPLink");
+      if (inp && inp.value) {
+        inp.value = toDirectDriveImgUrl(inp.value);
+      }
+    }, true);
+  });
+
+  // Add "☁️ Drive Folder" button next to #folderBtn to import & auto-match up to 30 Drive images for the active date
+  const folderBtn = $("folderBtn");
+  if (folderBtn && !$("driveFolderImportBtn")) {
+    const dBtn = document.createElement("button");
+    dBtn.type = "button";
+    dBtn.id = "driveFolderImportBtn";
+    dBtn.textContent = "☁️ Drive Folder";
+    dBtn.title = "Import shared Google Drive folder photos for the active Survey Date (max 30 photos)";
+    dBtn.style.cssText = "height:26px;padding:0 8px;margin-left:4px;font-size:11px;font-weight:700;border-radius:6px;background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd;cursor:pointer;white-space:nowrap;";
+
+    dBtn.onclick = async e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const activeDate = $("gDate") ? $("gDate").value : "";
+      if (!activeDate || activeDate === "No dates") {
+        return alert("Select or add a Survey Date first.");
+      }
+
+      const input = prompt(
+        `Paste a shared Google Drive folder URL (set to "Anyone with the link -> Viewer") for survey date ${activeDate}:\n(Max 30 photos per survey, 1 photo per quadrat)`
+      );
+      if (!input) return;
+
+      const folderId = extractDriveFolderId(input);
+      if (!folderId) return alert("Could not find a valid Google Drive folder ID in that link.");
+
+      dBtn.textContent = "⏳ Loading...";
+      try {
+        const res = await fetch("/api/gdrive-folder?folderId=" + encodeURIComponent(folderId));
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to list Google Drive folder");
+        }
+
+        const files = (data.files || []).slice(0, 30);
+        if (files.length === 0) {
+          return alert("No image files were found in that shared Google Drive folder.");
+        }
+
+        const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+        const recMap = (activeProj && activeProj.records) || App.records || {};
+        const quadrats = (activeProj && activeProj.quadrats) || App.quadrats || [];
+
+        let existingCount = 0;
+        Object.values(recMap).forEach(list => {
+          if (Array.isArray(list)) existingCount += list.filter(r => r && r.date === activeDate).length;
+        });
+
+        let matched = 0;
+        let skipped = 0;
+
+        for (const f of files) {
+          if (existingCount + matched >= 30) { skipped++; continue; }
+          // Match filename (e.g., "Q6,2.jpg", "WEST 6 2.jpg", "Q6_2.jpg") to quadrat ID
+          const normName = f.name.replace(/\.[^.]+$/, "").toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+          const qMatch = quadrats.find(q => {
+            const qNorm = q.id.toUpperCase().replace(/^Q/, "").replace(/[^A-Z0-9]+/g, "_");
+            return new RegExp(`(^|_)${qNorm}($|_)`).test(normName);
+          });
+
+          if (!qMatch) { skipped++; continue; }
+          if (!recMap[qMatch.id]) recMap[qMatch.id] = [];
+          if (recMap[qMatch.id].some(r => r && r.date === activeDate)) { skipped++; continue; }
+
+          recMap[qMatch.id].push({
+            date: activeDate,
+            file: `https://googleusercontent.com{f.id}=w1600`,
+            notes: ""
+          });
+          recMap[qMatch.id].sort((a, b) => a.date.localeCompare(b.date));
+          matched++;
+        }
+
+        App.records = recMap;
+        if (activeProj) activeProj.records = recMap;
+        if (window.PROJECT_DATA) window.PROJECT_DATA.records = recMap;
+
+        if (typeof App.syncDates === "function") App.syncDates();
+        if (typeof App.renderGrid === "function") App.renderGrid();
+        if (App.selId && typeof App.pickQ === "function") App.pickQ(App.selId);
+        if (typeof App.silentSaveProjects === "function") App.silentSaveProjects();
+
+        alert(`Imported ${matched} Google Drive photo(s) for ${activeDate} (${skipped} skipped/unmatched).`);
+      } catch (err) {
+        alert("Google Drive import error: " + err.message);
+      } finally {
+        dBtn.textContent = "☁️ Drive Folder";
+      }
+    };
+
+    folderBtn.insertAdjacentElement("afterend", dBtn);
+  }
+})();

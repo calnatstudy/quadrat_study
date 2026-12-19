@@ -87,6 +87,39 @@ export default {
       }
     }
 
+
+    // 2b. List Shared Google Drive Folder Contents (/api/gdrive-folder?folderId=...)
+    if (url.pathname === "/api/gdrive-folder" && request.method === "GET") {
+      const folderId = (url.searchParams.get("folderId") || "").trim();
+      if (!/^[a-zA-Z0-9_-]{10,80}$/.test(folderId)) {
+        return new Response(JSON.stringify({ error: "Invalid Google Drive folder ID" }), {
+          status: 400,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+      if (!env.GDRIVE_API_KEY) {
+        return new Response(JSON.stringify({ error: "GDRIVE_API_KEY not configured in Cloudflare Secrets" }), {
+          status: 501,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+      const q = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`);
+      const fields = encodeURIComponent("files(id,name,size,mimeType)");
+      const apiUrl = `https://googleapis.com{q}&fields=${fields}&pageSize=30&orderBy=name&key=${env.GDRIVE_API_KEY}`;
+      const gRes = await fetch(apiUrl);
+      const data = await gRes.json();
+      if (!gRes.ok) {
+        return new Response(JSON.stringify({ error: data.error?.message || "Google Drive API error" }), {
+          status: gRes.status,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+      return new Response(JSON.stringify({ files: (data.files || []).slice(0, 30) }), {
+        status: 200,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
+      });
+    }
+
     // 3. Serve all static HTML, JS, CSS, and web_photos/ assets
     return env.ASSETS.fetch(request);
   }

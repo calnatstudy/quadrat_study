@@ -3585,3 +3585,36 @@ App.syncAddPhotoBanner = function () {
     }, 10);
   });
 })();
+
+// Explicit Delete/Remove Button Labels ("Delete Quadrat" vs "Remove Photo (Date)")
+(function clarifyRemoveButtonLabels() {
+  function updateExplicitLabels() {
+    // 1. Main quadrat delete button (#delQBtn)
+    const delQ = $("delQBtn");
+    if (delQ) {
+      const qLabel = App.selId ? ` ${App.selId}` : "";
+      delQ.textContent = `🗑 Delete Quadrat${qLabel}`;
+      delQ.title = `Permanently delete quadrat${qLabel} and all its survey records`;
+    }
+
+    // 2. Per-photo delete buttons inside the Quadrat Inspector ("Photos for quadrat" list)
+    document.querySelectorAll("button").forEach(btn => {
+      if (btn.id === "delQBtn" || btn.classList.contains("del-plant-catalog-btn")) return;
+      const txt = (btn.textContent || "").trim();
+      if (/^(🗑|🗑️|remove|delete)$/i.test(txt)) {
+        const row = btn.closest("li, tr, div.flex");
+        const rowTxt = row ? (row.textContent || "") : "";
+        const dateMatch = rowTxt.match(/\d{4}-\d{2}-\d{2}/);
+        if (dateMatch) {
+          btn.textContent = `🗑 Remove Photo (${dateMatch[0]})`;
+          btn.title = `Remove photo recorded on ${dateMatch[0]}`;
+        } else if (/photo/i.test(rowTxt)) {
+          btn.textContent = "🗑 Remove Photo";
+        }
+      }
+    });
+  }
+
+  updateExplicitLabels();
+  new MutationObserver(updateExplicitLabels).observe(document.body, { childList: true, subtree: true });
+})();

@@ -3546,3 +3546,42 @@ App.syncAddPhotoBanner = function () {
     if (ok) targetBtn.click();
   }, true);
 })();
+
+// Make "Rename Quadrat" (#renameQBtn) Strictly Rename the Quadrat Only (Hide Photo Upload/Remove Controls)
+(function makeRenameQuadratNameOnly() {
+  const renameBtn = $("renameQBtn");
+  if (!renameBtn) return;
+
+  function hidePhotoSectionInEditQuadratModal(modal) {
+    if (!modal) return;
+    // Update modal heading to "Rename Quadrat"
+    const heading = modal.querySelector("h3, h2");
+    if (heading) heading.textContent = "✏ Rename Quadrat";
+
+    // Hide any file input, photo preview, or "Choose / Replace Local Image" / "Remove Photo" controls inside this modal
+    modal.querySelectorAll("input[type='file'], img").forEach(el => {
+      const row = el.closest("div.space-y-1, div.flex, div.mt-2, div.mt-3, label") || el.parentElement;
+      if (row && row !== modal) row.style.display = "none";
+      el.style.display = "none";
+    });
+
+    modal.querySelectorAll("label, span, p, button, div").forEach(el => {
+      if (el.children.length > 2) return;
+      const txt = (el.textContent || "").trim();
+      if (/^(photo|remove photo|choose\s*\/\s*replace local image|📁\s*choose.*)$/i.test(txt)) {
+        const container = el.closest("div.space-y-1, div.mt-2, div.mt-3, div.border-t") || el;
+        if (container && container !== modal) container.style.display = "none";
+      }
+    });
+  }
+
+  renameBtn.addEventListener("click", () => {
+    setTimeout(() => {
+      // Find whichever modal opened for editing/renaming the quadrat
+      const modal = $("editQuadratModal") || $("renameQuadratModal")
+        || Array.from(document.querySelectorAll(".fixed, [id*='Modal'], [id*='modal']"))
+            .find(m => !m.classList.contains("hidden") && m.style.display !== "none" && /quadrat/i.test(m.textContent || ""));
+      hidePhotoSectionInEditQuadratModal(modal);
+    }, 10);
+  });
+})();

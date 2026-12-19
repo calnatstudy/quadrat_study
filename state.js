@@ -506,9 +506,7 @@ if ($("saveEqBtn")) {
   }
 
   async function saveToCloudKV(payloadObj, interactive = false) {
-    const headers = { "Content-Type": "application/json" };
-    const savedToken = localStorage.getItem("quadrat_save_token") || "";
-    if (savedToken) headers["X-Save-Token"] = savedToken;
+    const headers = Object.assign({ "Content-Type": "application/json" }, window.getQuadratAuthHeaders ? window.getQuadratAuthHeaders() : {});
 
     let res = await fetch("/api/data", {
       method: "POST",

@@ -3353,3 +3353,196 @@ App.syncAddPhotoBanner = function () {
     }, true);
   }
 })();
+
+// Multi-User Session Login & Write Protection (Verified Once Per Session Against Cloudflare AUTH_USERS)
+(function initMultiUserSessionAuth() {
+  const SESSION_KEY = "quadrat_auth_session_v1";
+
+  function getSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setSession(user, pass) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ user, pass }));
+    updateTopAuthBadge();
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem(SESSION_KEY);
+    updateTopAuthBadge();
+  }
+
+  window.getQuadratAuthHeaders = function () {
+    const s = getSession();
+    return s ? { "X-Auth-User": s.user, "X-Auth-Pass": s.pass } : {};
+  };
+
+  // Build clean Login Modal
+  let authModal = $("quadratLoginModal");
+  if (!authModal) {
+    authModal = document.createElement("div");
+    authModal.id = "quadratLoginModal";
+    authModal.style.cssText = "position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,0.55);padding:16px;";
+    authModal.innerHTML = `
+      <div style="width:100%;max-width:340px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:18px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);color:#0f172a;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:15px;font-weight:800;">🔒 Authorized User Login</h3>
+          <button type="button" id="qLoginCloseBtn" style="border:none;background:transparent;font-size:16px;cursor:pointer;color:#64748b;">✕</button>
+        </div>
+        <p style="margin:0 0 12px;font-size:12px;color:#475569;">Sign in once per session to create projects, edit quadrats, assign plants, or add photos.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input type="text" id="qLoginUser" placeholder="Username" autocomplete="username" style="height:34px;padding:0 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;" />
+          <input type="password" id="qLoginPass" placeholder="Password" autocomplete="current-password" style="height:34px;padding:0 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;" />
+          <div id="qLoginErr" style="display:none;font-size:12px;font-weight:600;color:#be123c;background:#fff1f2;padding:6px 8px;border-radius:6px;border:1px solid #fecdd3;"></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <button type="button" id="qLoginCancelBtn" style="height:32px;padding:0 12px;border-radius:7px;border:1px solid #cbd5e1;background:#f8fafc;font-size:12px;font-weight:600;cursor:pointer;">Cancel</button>
+            <button type="button" id="qLoginSubmitBtn" style="height:32px;padding:0 14px;border-radius:7px;border:none;background:#059669;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;">Sign In</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(authModal);
+  }
+
+  let pendingLoginResolve = null;
+
+  function closeLoginModal(result) {
+    authModal.style.display = "none";
+    if (pendingLoginResolve) {
+      const res = pendingLoginResolve;
+      pendingLoginResolve = null;
+      res(result);
+    }
+  }
+
+  async function submitLoginForm() {
+    const user = ($("qLoginUser").value || "").trim();
+    const pass = $("qLoginPass").value || "";
+    const errEl = $("qLoginErr");
+    errEl.style.display = "none";
+
+    if (!user || !pass) {
+      errEl.textContent = "Please enter both username and password.";
+      errEl.style.display = "block";
+      return;
+    }
+
+    $("qLoginSubmitBtn").textContent = "Checking...";
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "X-Auth-User": user, "X-Auth-Pass": pass }
+      });
+      if (res.status === 404 || res.status === 405) {
+        setSession(user, pass);
+        closeLoginModal(true);
+        return;
+      }
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        setSession(data.user || user, pass);
+        closeLoginModal(true);
+      } else {
+        errEl.textContent = data.error || "Invalid username or password.";
+        errEl.style.display = "block";
+      }
+    } catch (e) {
+      errEl.textContent = "Network error verifying credentials.";
+      errEl.style.display = "block";
+    } finally {
+      $("qLoginSubmitBtn").textContent = "Sign In";
+    }
+  }
+
+  $("qLoginCloseBtn").onclick = () => closeLoginModal(false);
+  $("qLoginCancelBtn").onclick = () => closeLoginModal(false);
+  $("qLoginSubmitBtn").onclick = submitLoginForm;
+  $("qLoginPass").addEventListener("keydown", e => { if (e.key === "Enter") submitLoginForm(); });
+
+  window.requireAuthorizedSession = function () {
+    if (getSession()) return Promise.resolve(true);
+    $("qLoginErr").style.display = "none";
+    $("qLoginPass").value = "";
+    authModal.style.display = "flex";
+    setTimeout(() => $("qLoginUser").focus(), 20);
+    return new Promise(resolve => { pendingLoginResolve = resolve; });
+  };
+
+  // Add Top-Bar "🔒 Login" / "👤 <user> · Logout" Pill next to Project controls
+  function updateTopAuthBadge() {
+    let pill = $("quadratAuthStatusBtn");
+    const anchor = $("delProjBtn") || $("newProjBtn") || $("projSelect");
+    if (!anchor) return;
+    if (!pill) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "quadratAuthStatusBtn";
+      pill.style.cssText = "height:26px;padding:0 10px;margin-left:8px;border-radius:9999px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;";
+      anchor.insertAdjacentElement("afterend", pill);
+    }
+
+    const sess = getSession();
+    if (sess) {
+      pill.textContent = `👤 ${sess.user} · Logout`;
+      pill.title = "Signed in for this session. Click to lock/logout.";
+      pill.style.background = "#dcfce7";
+      pill.style.color = "#166534";
+      pill.style.border = "1px solid #86efac";
+      pill.onclick = () => {
+        if (confirm(`Log out "${sess.user}" and lock editing for this tab?`)) {
+          clearSession();
+        }
+      };
+    } else {
+      pill.textContent = "🔒 Login to Edit";
+      pill.title = "View-only mode. Click to sign in with your username & password.";
+      pill.style.background = "#f1f5f9";
+      pill.style.color = "#334155";
+      pill.style.border = "1px solid #cbd5e1";
+      pill.onclick = () => window.requireAuthorizedSession();
+    }
+  }
+  updateTopAuthBadge();
+
+  // Gate all state-modifying buttons when not logged in for the current session
+  const guardedButtonIds = [
+    "newProjBtn", "renProjBtn", "delProjBtn",
+    "loadPlanBtn", "markModeBtn", "clearQuadratsBtn",
+    "addDateBtn", "folderBtn", "addPhotoBtn",
+    "assignPlantsBtnA", "assignPlantsBtnB",
+    "delQBtn", "renameQBtn", "saveBtn"
+  ];
+
+  guardedButtonIds.forEach(btnId => {
+    const btn = $(btnId);
+    if (!btn || btn.dataset.sessGated === "1") return;
+    btn.dataset.sessGated = "1";
+
+    btn.addEventListener("click", async e => {
+      if (getSession()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const ok = await window.requireAuthorizedSession();
+      if (ok) btn.click();
+    }, true);
+  });
+
+  // Also gate dynamically created empty-slot "+ Add Photo" buttons & quadrat drag/edit actions
+  document.addEventListener("click", async e => {
+    const targetBtn = e.target && e.target.closest("button");
+    if (!targetBtn) return;
+    const isDynamicEdit = (targetBtn.id && targetBtn.id.startsWith("emptySlotAction_"))
+      || targetBtn.classList.contains("del-plant-catalog-btn");
+    if (!isDynamicEdit || getSession()) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const ok = await window.requireAuthorizedSession();
+    if (ok) targetBtn.click();
+  }, true);
+})();

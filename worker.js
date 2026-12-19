@@ -1,8 +1,50 @@
+function checkAuthorizedUser(request, env) {
+  // Parse AUTH_USERS JSON secret (e.g. {"admin":"secret1","collab":"secret2"})
+  if (!env.AUTH_USERS && !env.SAVE_TOKEN) {
+    return { ok: true, user: "local" };
+  }
+
+  const authUser = (request.headers.get("X-Auth-User") || "").trim();
+  const authPass = request.headers.get("X-Auth-Pass") || "";
+
+  if (env.AUTH_USERS) {
+    try {
+      const users = JSON.parse(env.AUTH_USERS);
+      if (authUser && Object.prototype.hasOwnProperty.call(users, authUser) && users[authUser] === authPass) {
+        return { ok: true, user: authUser };
+      }
+    } catch (e) {
+      return { ok: false, error: "Invalid AUTH_USERS JSON format in Cloudflare secret" };
+    }
+  }
+
+  if (env.SAVE_TOKEN && authPass === env.SAVE_TOKEN) {
+    return { ok: true, user: authUser || "admin" };
+  }
+
+  return { ok: false, error: "Invalid username or password" };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Project Data API (/api/data) backed by Cloudflare KV
+    // 1. Login Endpoint (/api/login) — verifies username + password once per session
+    if (url.pathname === "/api/login" && request.method === "POST") {
+      const auth = checkAuthorizedUser(request, env);
+      if (!auth.ok) {
+        return new Response(JSON.stringify({ ok: false, error: auth.error }), {
+          status: 401,
+          headers: { "Content-Type": "application/json" }
+        });
+      }
+      return new Response(JSON.stringify({ ok: true, user: auth.user }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    // 2. Project Data API (/api/data) — Public GET, Authorized POST
     if (url.pathname === "/api/data") {
       if (!env.QUADRAT_KV) {
         return new Response(JSON.stringify({ error: "QUADRAT_KV binding missing" }), {
@@ -24,8 +66,9 @@ export default {
         });
       }
       if (request.method === "POST") {
-        if (env.SAVE_TOKEN && (request.headers.get("X-Save-Token") || "") !== env.SAVE_TOKEN) {
-          return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        const auth = checkAuthorizedUser(request, env);
+        if (!auth.ok) {
+          return new Response(JSON.stringify({ error: auth.error }), {
             status: 401,
             headers: { "Content-Type": "application/json" }
           });
@@ -45,7 +88,7 @@ export default {
           }
           JSON.parse(jsonStr);
           await env.QUADRAT_KV.put("project_data", jsonStr);
-          return new Response(JSON.stringify({ ok: true }), {
+          return new Response(JSON.stringify({ ok: true, savedBy: auth.user }), {
             status: 200,
             headers: { "Content-Type": "application/json" }
           });
@@ -58,11 +101,9 @@ export default {
       }
     }
 
-    // 2. README Documentation API (/api/readme) backed by Cloudflare KV
+    // 3. README Documentation API (/api/readme) — Public GET, Authorized POST
     if (url.pathname === "/api/readme") {
-      if (!env.QUADRAT_KV) {
-        return new Response("", { status: 404 });
-      }
+      if (!env.QUADRAT_KV) return new Response("", { status: 404 });
       if (request.method === "GET") {
         const md = await env.QUADRAT_KV.get("readme_md");
         if (md === null) return new Response("", { status: 404 });
@@ -72,8 +113,9 @@ export default {
         });
       }
       if (request.method === "POST") {
-        if (env.SAVE_TOKEN && (request.headers.get("X-Save-Token") || "") !== env.SAVE_TOKEN) {
-          return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        const auth = checkAuthorizedUser(request, env);
+        if (!auth.ok) {
+          return new Response(JSON.stringify({ error: auth.error }), {
             status: 401,
             headers: { "Content-Type": "application/json" }
           });
@@ -87,40 +129,7 @@ export default {
       }
     }
 
-
-    // 2b. List Shared Google Drive Folder Contents (/api/gdrive-folder?folderId=...)
-    if (url.pathname === "/api/gdrive-folder" && request.method === "GET") {
-      const folderId = (url.searchParams.get("folderId") || "").trim();
-      if (!/^[a-zA-Z0-9_-]{10,80}$/.test(folderId)) {
-        return new Response(JSON.stringify({ error: "Invalid Google Drive folder ID" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json" }
-        });
-      }
-      if (!env.GDRIVE_API_KEY) {
-        return new Response(JSON.stringify({ error: "GDRIVE_API_KEY not configured in Cloudflare Secrets" }), {
-          status: 501,
-          headers: { "Content-Type": "application/json" }
-        });
-      }
-      const q = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`);
-      const fields = encodeURIComponent("files(id,name,size,mimeType)");
-      const apiUrl = `https://googleapis.com{q}&fields=${fields}&pageSize=30&orderBy=name&key=${env.GDRIVE_API_KEY}`;
-      const gRes = await fetch(apiUrl);
-      const data = await gRes.json();
-      if (!gRes.ok) {
-        return new Response(JSON.stringify({ error: data.error?.message || "Google Drive API error" }), {
-          status: gRes.status,
-          headers: { "Content-Type": "application/json" }
-        });
-      }
-      return new Response(JSON.stringify({ files: (data.files || []).slice(0, 30) }), {
-        status: 200,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
-      });
-    }
-
-    // 3. Serve all static HTML, JS, CSS, and web_photos/ assets
+    // 4. Serve all static HTML, JS, CSS, and web_photos/ assets
     return env.ASSETS.fetch(request);
   }
 };

@@ -3199,3 +3199,32 @@ App.syncAddPhotoBanner = function () {
 
   App.updatePerSidePhotoActionOverlays();
 })();
+
+// Permanently Hide Redundant Top-Banner "Photo added" Status & "+ Add Photo" Button in #activeBanner
+(function hideTopBannerPhotoControls() {
+  function hideInBanner() {
+    const banner = $("activeBanner");
+    if (!banner) return;
+
+    if ($("addPhotoBtn")) {
+      $("addPhotoBtn").style.setProperty("display", "none", "important");
+    }
+    if ($("activeStatus")) {
+      $("activeStatus").style.setProperty("display", "none", "important");
+    }
+
+    banner.querySelectorAll("span, div, p, button").forEach(el => {
+      if (el.id && (el.id.startsWith("slotStatusPill") || el.id.startsWith("emptySlotAction"))) return;
+      const txt = (el.textContent || "").trim();
+      if (/^(✓\s*)?(photo added|no photo|missing photo|\+\s*add photo)$/i.test(txt)) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  hideInBanner();
+  const banner = $("activeBanner");
+  if (banner) {
+    new MutationObserver(hideInBanner).observe(banner, { childList: true, subtree: true, characterData: true });
+  }
+})();

@@ -2990,3 +2990,51 @@ App.syncAddPhotoBanner = function () {
     folderBtn.insertAdjacentElement("afterend", dBtn);
   }
 })();
+
+// Display Survey Date Header Above Each Side-by-Side Comparison Image Frame (Not Below)
+(function moveComparisonDatesAboveFrames() {
+  function placeDateHeaderAbove(imgId, dateElId, labelPrefix, accentColor) {
+    const imgEl = $(imgId);
+    const dateEl = $(dateElId);
+    if (!imgEl || !dateEl) return;
+
+    const frame = imgEl.parentElement;
+    const card = frame && frame.parentElement;
+    if (!frame || !card) return;
+
+    // Remove any duplicate date label below the image
+    const oldBottomRow = dateEl.parentElement;
+    if (oldBottomRow && oldBottomRow !== card && frame.compareDocumentPosition(oldBottomRow) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      dateEl.remove();
+      if (oldBottomRow.textContent.trim() === "") oldBottomRow.remove();
+    }
+
+    if ($("topDateHdr_" + dateElId)) return;
+
+    const topBar = document.createElement("div");
+    topBar.id = "topDateHdr_" + dateElId;
+    topBar.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:#0f172a;border-bottom:1px solid #334155;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;";
+
+    const titleSpan = document.createElement("span");
+    titleSpan.style.color = accentColor;
+    titleSpan.textContent = labelPrefix + " ";
+
+    const newDateEl = document.createElement("span");
+    newDateEl.id = dateElId;
+    newDateEl.style.color = "#f8fafc";
+    newDateEl.textContent = ($("sel" + (dateElId.endsWith("A") ? "A" : "B"))?.value) || "—";
+
+    titleSpan.appendChild(newDateEl);
+    topBar.appendChild(titleSpan);
+
+    // Move per-image zoom/rotate toolbar into or directly alongside the top header if present
+    card.insertBefore(topBar, frame);
+  }
+
+  placeDateHeaderAbove("sImgA", "sDateA", "📅 Survey Date (Left):", "#34d399");
+  placeDateHeaderAbove("sImgB", "sDateB", "📅 Survey Date (Right):", "#38bdf8");
+
+  if (typeof App.renderStrictComparisonSlots === "function") {
+    App.renderStrictComparisonSlots();
+  }
+})();

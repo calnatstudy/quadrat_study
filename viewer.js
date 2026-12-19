@@ -3258,3 +3258,98 @@ App.syncAddPhotoBanner = function () {
   hideGlobalAddPhoto();
   new MutationObserver(hideGlobalAddPhoto).observe(document.body, { childList: true, subtree: true });
 })();
+
+// Automatically Detect & Update Status When a Previously Added Photo Is Missing From Git
+(function detectAndReplaceMissingGitPhotos() {
+  function markRecordBrokenState(qId, dateVal, isBroken) {
+    if (!qId || !dateVal) return;
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+    [
+      App.records?.[qId],
+      activeProj?.records?.[qId],
+      window.PROJECT_DATA?.records?.[qId]
+    ].forEach(list => {
+      if (!Array.isArray(list)) return;
+      list.forEach(r => {
+        if (r && r.date === dateVal) {
+          r._brokenFile = Boolean(isBroken);
+        }
+      });
+    });
+  }
+
+  function isRecordBroken(qId, dateVal) {
+    if (!qId || !dateVal) return false;
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+    const list = (activeProj && activeProj.records?.[qId]) || App.records?.[qId] || [];
+    const rec = list.find(r => r && r.date === dateVal);
+    return Boolean(rec && rec._brokenFile);
+  }
+
+  // 1. Hook #sImgA and #sImgB load/error events to update status & broken-file flag immediately
+  [
+    { side: "A", imgId: "sImgA", selId: "selA" },
+    { side: "B", imgId: "sImgB", selId: "selB" }
+  ].forEach(cfg => {
+    const img = $(cfg.imgId);
+    if (!img || img.dataset.gitMissingWatch === "1") return;
+    img.dataset.gitMissingWatch = "1";
+
+    img.addEventListener("load", () => {
+      const dateVal = $(cfg.selId)?.value || "";
+      if (img.naturalWidth > 0 && img.style.visibility !== "hidden") {
+        markRecordBrokenState(App.selId, dateVal, false);
+        const pill = $("slotStatusPill_" + cfg.side);
+        if (pill) {
+          pill.textContent = "✓ Photo added";
+          pill.style.background = "#dcfce7";
+          pill.style.color = "#166534";
+          pill.style.border = "1px solid #86efac";
+        }
+        const overlay = $("emptySlotAction_" + cfg.side);
+        if (overlay) overlay.style.display = "none";
+      }
+    });
+
+    img.addEventListener("error", () => {
+      const dateVal = $(cfg.selId)?.value || "";
+      // Only mark missing from Git once primary URL (and fallback if any) have failed
+      if (!img.dataset.origFallback || img.dataset.triedFallback === "1") {
+        markRecordBrokenState(App.selId, dateVal, true);
+        const pill = $("slotStatusPill_" + cfg.side);
+        if (pill) {
+          pill.textContent = "⚠ Missing from Git";
+          pill.style.background = "#fef3c7";
+          pill.style.color = "#92400e";
+          pill.style.border = "1px solid #fcd34d";
+        }
+        const overlay = $("emptySlotAction_" + cfg.side);
+        if (overlay && App.selId && dateVal) {
+          overlay.style.display = "flex";
+          const msgEl = $(overlay.id + "_msg");
+          if (msgEl) msgEl.textContent = `Photo file missing from Git for ${App.selId} (${dateVal})`;
+          const addBtn = $(overlay.id + "_btn");
+          if (addBtn) addBtn.textContent = `+ Replace / Add Photo (${dateVal})`;
+        }
+      }
+    });
+  });
+
+  // 2. Allow replacing a record whose file is missing from Git when clicking Save in Add Photo (#pSaveBtn)
+  const pSaveBtn = $("pSaveBtn");
+  if (pSaveBtn && !pSaveBtn.dataset.replaceBrokenBound) {
+    pSaveBtn.dataset.replaceBrokenBound = "1";
+    pSaveBtn.addEventListener("click", () => {
+      const qId = App.selId;
+      const dateVal = ($("pDate") && $("pDate").value) ? $("pDate").value : ($("gDate") ? $("gDate").value : "");
+      if (qId && dateVal && isRecordBroken(qId, dateVal)) {
+        const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId);
+        [App.records, activeProj?.records, window.PROJECT_DATA?.records].forEach(map => {
+          if (map && Array.isArray(map[qId])) {
+            map[qId] = map[qId].filter(r => r.date !== dateVal);
+          }
+        });
+      }
+    }, true);
+  }
+})();

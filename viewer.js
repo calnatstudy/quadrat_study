@@ -3038,3 +3038,162 @@ App.syncAddPhotoBanner = function () {
     App.renderStrictComparisonSlots();
   }
 })();
+
+// Per-Side "+ Add Photo" Inside Each Comparison Frame (Replaces Ambiguous Top-Bar "Photo added / + Add Photo")
+(function initPerSideAddPhotoControls() {
+  // Hide the ambiguous top-banner status text & top-bar "+ Add Photo" button when comparison frames are visible
+  const topAddBtn = $("addPhotoBtn");
+  if (topAddBtn) {
+    const prevEl = topAddBtn.previousElementSibling;
+    if (prevEl && /photo added|no photo/i.test(prevEl.textContent || "")) {
+      prevEl.style.display = "none";
+    }
+    topAddBtn.style.display = "none";
+  }
+
+  function getActiveRecordsForQ(qId) {
+    if (!qId) return [];
+    const activeProj = (App.projects || []).find(p => p.id === App.activeProjectId) || {};
+    const pdProj = (window.PROJECT_DATA?.projects || []).find(p => p.id === App.activeProjectId) || window.PROJECT_DATA || {};
+    const byDate = {};
+    [
+      ...(window.PROJECT_DATA?.records?.[qId] || []),
+      ...(pdProj.records?.[qId] || []),
+      ...(activeProj.records?.[qId] || []),
+      ...(App.records?.[qId] || [])
+    ].forEach(r => {
+      if (r && r.date) byDate[r.date] = r;
+    });
+    return Object.values(byDate);
+  }
+
+  function openAddPhotoModalForDate(targetDate) {
+    if (!App.selId) return alert("Select a quadrat first.");
+    if (!targetDate) return alert("Select a survey date first.");
+
+    // Align #gDate and #pDate so the Add Photo modal targets this exact side's date
+    if ($("gDate") && Array.from($("gDate").options).some(o => o.value === targetDate)) {
+      $("gDate").value = targetDate;
+    }
+    if ($("pDate")) {
+      if (Array.from($("pDate").options || []).some(o => o.value === targetDate)) {
+        $("pDate").value = targetDate;
+      } else {
+        $("pDate").value = targetDate;
+      }
+    }
+
+    if (typeof App.openAddPhotoModal === "function") {
+      App.openAddPhotoModal(targetDate);
+    } else if ($("addPhotoModal")) {
+      if ($("pLink")) $("pLink").value = "";
+      if ($("pNote")) $("pNote").value = "";
+      if ($("pFile")) $("pFile").value = "";
+      if ($("pFileName")) $("pFileName").classList.add("hidden");
+      $("addPhotoModal").classList.remove("hidden");
+      $("addPhotoModal").style.display = "flex";
+    }
+  }
+
+  function ensureFrameActionOverlay(imgId, sideKey, accentBg) {
+    const imgEl = $(imgId);
+    const frame = imgEl && imgEl.parentElement;
+    if (!frame) return null;
+
+    frame.style.position = "relative";
+    const overlayId = "emptySlotAction_" + sideKey;
+    let overlay = $(overlayId);
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = overlayId;
+      overlay.style.cssText = "position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:auto;z-index:12;background:rgba(15,23,42,0.35);";
+
+      const msg = document.createElement("span");
+      msg.id = overlayId + "_msg";
+      msg.style.cssText = "font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(15,23,42,0.85);padding:4px 10px;border-radius:9999px;border:1px solid #334155;";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = overlayId + "_btn";
+      btn.style.cssText = `height:30px;padding:0 14px;font-size:12px;font-weight:700;border-radius:8px;background:${accentBg};color:#ffffff;border:none;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.3);`;
+
+      overlay.append(msg, btn);
+      frame.appendChild(overlay);
+    }
+    return overlay;
+  }
+
+  App.updatePerSidePhotoActionOverlays = function () {
+    const qId = App.selId;
+    const recs = getActiveRecordsForQ(qId);
+
+    [
+      { side: "A", imgId: "sImgA", selId: "selA", hdrId: "topDateHdr_sDateA", bg: "#059669" },
+      { side: "B", imgId: "sImgB", selId: "selB", hdrId: "topDateHdr_sDateB", bg: "#0284c7" }
+    ].forEach(cfg => {
+      const dateVal = $(cfg.selId) ? $(cfg.selId).value : "";
+      const hasPhoto = Boolean(qId && dateVal && recs.some(r => r.date === dateVal && (r.file || r.id)));
+
+      // Update status badge in the top header bar above each photo
+      const hdr = $(cfg.hdrId);
+      if (hdr) {
+        let pill = $("slotStatusPill_" + cfg.side);
+        if (!pill) {
+          pill = document.createElement("span");
+          pill.id = "slotStatusPill_" + cfg.side;
+          pill.style.cssText = "font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:9999px;";
+          hdr.appendChild(pill);
+        }
+        if (!dateVal) {
+          pill.textContent = "No date";
+          pill.style.background = "#1e293b";
+          pill.style.color = "#94a3b8";
+        } else if (hasPhoto) {
+          pill.textContent = "✓ Photo added";
+          pill.style.background = "#064e3b";
+          pill.style.color = "#6ee7b7";
+        } else {
+          pill.textContent = "Missing photo";
+          pill.style.background = "#4c0519";
+          pill.style.color = "#fda4af";
+        }
+      }
+
+      // Show centered "+ Add Photo for <Date>" button directly inside the empty frame when missing
+      const overlay = ensureFrameActionOverlay(cfg.imgId, cfg.side, cfg.bg);
+      if (!overlay) return;
+
+      if (qId && dateVal && !hasPhoto) {
+        overlay.style.display = "flex";
+        $(overlay.id + "_msg").textContent = `No photo for ${qId} on ${dateVal}`;
+        const addBtn = $(overlay.id + "_btn");
+        addBtn.textContent = `+ Add Photo (${dateVal})`;
+        addBtn.onclick = e => {
+          e.preventDefault();
+          e.stopPropagation();
+          openAddPhotoModalForDate(dateVal);
+        };
+      } else {
+        overlay.style.display = "none";
+      }
+    });
+  };
+
+  // Refresh per-side overlays whenever comparison slots, dates, or quadrats update
+  ["renderStrictComparisonSlots", "pickQ", "syncDates", "deletePhoto", "silentSaveProjects"].forEach(fnName => {
+    const orig = App[fnName];
+    if (typeof orig === "function") {
+      App[fnName] = function () {
+        const res = orig.apply(this, arguments);
+        App.updatePerSidePhotoActionOverlays();
+        return res;
+      };
+    }
+  });
+
+  ["selA", "selB"].forEach(id => {
+    if ($(id)) $(id).addEventListener("change", () => setTimeout(App.updatePerSidePhotoActionOverlays, 15));
+  });
+
+  App.updatePerSidePhotoActionOverlays();
+})();

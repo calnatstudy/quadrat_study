@@ -3013,15 +3013,15 @@ App.syncAddPhotoBanner = function () {
 
     const topBar = document.createElement("div");
     topBar.id = "topDateHdr_" + dateElId;
-    topBar.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:#0f172a;border-bottom:1px solid #334155;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;";
+    topBar.style.cssText = "display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#f5f3ff;border-bottom:1px solid #ddd6fe;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;";
 
     const titleSpan = document.createElement("span");
-    titleSpan.style.color = accentColor;
+    titleSpan.style.color = "#5b21b6";
     titleSpan.textContent = labelPrefix + " ";
 
     const newDateEl = document.createElement("span");
     newDateEl.id = dateElId;
-    newDateEl.style.color = "#f8fafc";
+    newDateEl.style.color = "#1e1b4b";
     newDateEl.textContent = ($("sel" + (dateElId.endsWith("A") ? "A" : "B"))?.value) || "—";
 
     titleSpan.appendChild(newDateEl);
@@ -3146,16 +3146,18 @@ App.syncAddPhotoBanner = function () {
         }
         if (!dateVal) {
           pill.textContent = "No date";
-          pill.style.background = "#1e293b";
-          pill.style.color = "#94a3b8";
+          pill.style.background = "#ede9fe";
+          pill.style.color = "#5b21b6";
         } else if (hasPhoto) {
           pill.textContent = "✓ Photo added";
-          pill.style.background = "#064e3b";
-          pill.style.color = "#6ee7b7";
+          pill.style.background = "#dcfce7";
+          pill.style.color = "#166534";
+          pill.style.border = "1px solid #86efac";
         } else {
           pill.textContent = "Missing photo";
-          pill.style.background = "#4c0519";
-          pill.style.color = "#fda4af";
+          pill.style.background = "#ffe4e6";
+          pill.style.color = "#9f1239";
+          pill.style.border = "1px solid #fda4af";
         }
       }
 

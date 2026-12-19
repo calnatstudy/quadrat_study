@@ -3228,3 +3228,33 @@ App.syncAddPhotoBanner = function () {
     new MutationObserver(hideInBanner).observe(banner, { childList: true, subtree: true, characterData: true });
   }
 })();
+
+// Hide Top-Bar #addPhotoBtn & Sanitize Any Legacy file:/// URLs
+(function fixTopBarAddPhotoAndFileUrls() {
+  function hideGlobalAddPhoto() {
+    const btn = $("addPhotoBtn");
+    if (btn) {
+      btn.style.setProperty("display", "none", "important");
+      const prev = btn.previousElementSibling;
+      if (prev && /photo added|no photo|missing photo/i.test(prev.textContent || "")) {
+        prev.style.setProperty("display", "none", "important");
+      }
+    }
+    document.querySelectorAll("button").forEach(b => {
+      if (b.id && b.id.startsWith("emptySlotAction_")) return;
+      if (/^\+\s*add photo$/i.test((b.textContent || "").trim())) {
+        b.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  // Strip any file:/// URLs from images so HTTPS pages never trigger Firefox Security Error
+  document.querySelectorAll("img").forEach(img => {
+    if ((img.getAttribute("src") || "").startsWith("file:///")) {
+      img.removeAttribute("src");
+    }
+  });
+
+  hideGlobalAddPhoto();
+  new MutationObserver(hideGlobalAddPhoto).observe(document.body, { childList: true, subtree: true });
+})();

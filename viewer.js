@@ -3586,6 +3586,8 @@ App.syncAddPhotoBanner = function () {
   });
 })();
 
+
+
 // Explicit Delete/Remove Button Labels ("Delete Quadrat" vs "Remove Photo (Date)")
 (function clarifyRemoveButtonLabels() {
   function updateExplicitLabels() {
@@ -3619,10 +3621,17 @@ App.syncAddPhotoBanner = function () {
   new MutationObserver(updateExplicitLabels).observe(document.body, { childList: true, subtree: true });
 })();
 
-// Explicit Delete/Remove Button Labels ("Delete Quadrat" vs "Remove Photo (Date)")
-(function clarifyRemoveButtonLabels() {
+// Explicit Delete/Remove Button Labels Across Entire App
+(function clarifyAllRemoveButtonLabels() {
   function updateExplicitLabels() {
-    // 1. Main quadrat delete button (#delQBtn)
+    // 1. Top Project Delete Button (#delProjBtn)
+    const delProj = $("delProjBtn");
+    if (delProj) {
+      delProj.textContent = "🗑 Delete Project";
+      delProj.title = "Delete the currently selected project";
+    }
+
+    // 2. Main Quadrat Delete Button (#delQBtn)
     const delQ = $("delQBtn");
     if (delQ) {
       const qLabel = App.selId ? ` ${App.selId}` : "";
@@ -3630,20 +3639,42 @@ App.syncAddPhotoBanner = function () {
       delQ.title = `Permanently delete quadrat${qLabel} and all its survey records`;
     }
 
-    // 2. Per-photo delete buttons inside the Quadrat Inspector ("Photos for quadrat" list)
+    // 3. Clear All Quadrats Button (#clearQuadratsBtn or #clearBtn)
+    ["clearQuadratsBtn", "clearBtn"].forEach(id => {
+      const b = $(id);
+      if (b && /^clear$/i.test((b.textContent || "").trim())) {
+        b.textContent = "🗑 Clear All Quadrats";
+      }
+    });
+
+    // 4. Every other Remove / Delete button in modals, lists, and inspector rows
     document.querySelectorAll("button").forEach(btn => {
-      if (btn.id === "delQBtn" || btn.classList.contains("del-plant-catalog-btn")) return;
-      const txt = (btn.textContent || "").trim();
-      if (/^(🗑|🗑️|remove|delete)$/i.test(txt)) {
-        const row = btn.closest("li, tr, div.flex");
-        const rowTxt = row ? (row.textContent || "") : "";
-        const dateMatch = rowTxt.match(/\d{4}-\d{2}-\d{2}/);
-        if (dateMatch) {
-          btn.textContent = `🗑 Remove Photo (${dateMatch[0]})`;
-          btn.title = `Remove photo recorded on ${dateMatch[0]}`;
-        } else if (/photo/i.test(rowTxt)) {
-          btn.textContent = "🗑 Remove Photo";
-        }
+      if (["delProjBtn", "delQBtn", "clearQuadratsBtn", "clearBtn"].includes(btn.id)) return;
+      if (btn.classList.contains("del-plant-catalog-btn")) return;
+
+      const rawTxt = (btn.textContent || "").replace(/\s+/g, " ").trim();
+      if (!/^(🗑|🗑️)?\s*(remove|delete)(\s+photo)?$/i.test(rawTxt)) return;
+
+      // Walk up parent containers to find context (date, photo, quadrat, or plant)
+      let ctxText = "";
+      let p = btn.parentElement;
+      for (let i = 0; i < 4 && p; i++) {
+        ctxText += " " + (p.textContent || "");
+        p = p.parentElement;
+      }
+
+      const dateMatch = ctxText.match(/\d{4}-\d{2}-\d{2}/);
+      if (dateMatch) {
+        const target = `🗑 Remove Photo (${dateMatch[0]})`;
+        if (rawTxt !== target) btn.textContent = target;
+      } else if (/edit quadrat|quadrat id|location/i.test(ctxText)) {
+        if (rawTxt !== "🗑 Remove Quadrat Photo") btn.textContent = "🗑 Remove Quadrat Photo";
+      } else if (/photo/i.test(ctxText)) {
+        if (rawTxt !== "🗑 Remove Photo") btn.textContent = "🗑 Remove Photo";
+      } else if (/quadrat/i.test(ctxText)) {
+        const qLbl = App.selId ? ` ${App.selId}` : " Quadrat";
+        const target = `🗑 Delete${qLbl}`;
+        if (rawTxt !== target) btn.textContent = target;
       }
     });
   }
